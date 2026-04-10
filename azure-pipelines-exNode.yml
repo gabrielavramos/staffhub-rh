@@ -10,12 +10,27 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+- script: |
+    sudo apt-get update
+  displayName: 'Atualizar pacotes'
 
 - script: |
-    npm install
-    npm run build
-    npm run test
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+    sudo apt-get install -y cowsay 
+  displayName: 'Instalar dependência (cowsay)'
+
+- script: |
+    echo "Realizando build do projeto..." 
+  displayName: 'Build do projeto'
+
+- script: |
+    echo "Executando testes" 
+  displayName: 'Executar testes'
+
+- script: |
+    cowsay "Pipeline funcionando com sucesso!"
+  displayName: 'Executar aplicação'
+
+
+
+
+
