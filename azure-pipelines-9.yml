@@ -1,39 +1,15 @@
-# Define quando a pipeline deve ser disparada
 trigger:
 - main
-
-# Escolhe a "máquina" que vai rodar o código (agente hospedado pela Microsoft)
 pool:
   vmImage: 'ubuntu-latest'
-
-variables:
-  npm_config_cache: $(Pipeline.Workspace)/.npm
-
 steps:
-# 1. Instala a versão correta do Node.js
 - task: NodeTool@0
   inputs:
-    versionSpec: '20.x'
+    versionSpec: '18.x'
   displayName: 'Instalar Node.js'
-
-# 2. Instala as dependências (com cache para ser mais rápido)
-- script: |
-    npm install
-  displayName: 'npm install'
-
-# 3. Executa o Build (se o seu projeto tiver um passo de compilação)
-- script: |
-    npm run build
-  displayName: 'npm build'
-
-# 4. Executa os Testes
-- script: |
-    npm test
-  displayName: 'Executar Testes Unitários'
-
-# 5. Publica os resultados dos testes no painel do Azure DevOps
-- task: PublishTestResults@2
-  condition: succeededOrFailed()
-  inputs:
-    testResultsFiles: '**/test-results.xml'
-    testRunTitle: 'Resultado dos Testes'
+- script: npm install
+  displayName: 'Instalar dependências'
+- script: npm run build
+  displayName: 'Build do projeto'
+- script: npm test
+  displayName: 'Executar testes'
