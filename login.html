@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - StaffHub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Lado esquerdo */
+    .left {
+      width: 50%;
+      background-color: #0d1b6b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .left img {
+      width: 200px;
+    }
+
+    /* Lado direito */
+    .right {
+      width: 50%;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      width: 300px;
+      text-align: center;
+    }
+
+    .login-box img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .login-box h2 {
+      margin-bottom: 5px;
+    }
+
+    .login-box p {
+      font-size: 12px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-group {
+      margin-bottom: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background-color: #cfd8e6;
+      outline: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #cfd8e6;
+      border: none;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .login-btn:hover {
+      background-color: #b8c4d9;
+    }
+
+    .forgot {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .forgot a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    .forgot a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="left">
+    <!-- Substitua pela imagem do Tux -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Linux Tux">
+  </div>
+
+  <div class="right">
+    <div class="login-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
+      <h2>StaffHub</h2>
+      <p>Faça seu login:</p>
+
+      <div class="input-group">
+        <input type="text" placeholder="CPF/Email">
+      </div>
+
+      <div class="input-group">
+        <input type="password" placeholder="Senha">
+      </div>
+
+      <button class="login-btn">Acessar →</button>
+
+      <div class="forgot">
+        <a href="#">Esqueceu a senha?</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

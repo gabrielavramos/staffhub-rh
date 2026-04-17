@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Ponto</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #1a1a2e;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(10, 36, 99, 0.12);
+      padding: 48px 56px;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background-color: #1a3a8f;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .logo-icon svg {
+      width: 30px;
+      height: 30px;
+      fill: #ffffff;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a3a8f;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 36px;
+    }
+
+    .date-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #9ca3af;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .date-display {
+      font-size: 1rem;
+      color: #374151;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .clock-wrapper {
+      background: #f0f4ff;
+      border-radius: 12px;
+      padding: 20px 32px;
+      margin-bottom: 36px;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .clock-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    #clock {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a3a8f;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-registrar {
+      width: 100%;
+      padding: 16px;
+      background-color: #1a3a8f;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-registrar:hover {
+      background-color: #142d70;
+      box-shadow: 0 4px 16px rgba(26, 58, 143, 0.35);
+    }
+
+    .btn-registrar:active {
+      transform: scale(0.98);
+    }
+
+    .feedback {
+      margin-top: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #16a34a;
+      min-height: 22px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feedback.show {
+      opacity: 1;
+    }
+
+    .historico-titulo {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .historico-lista {
+      list-style: none;
+      text-align: left;
+    }
+
+    .historico-lista li {
+      font-size: 0.88rem;
+      color: #374151;
+      padding: 8px 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .historico-lista li span.tag {
+      font-size: 0.72rem;
+      background: #dbeafe;
+      color: #1a3a8f;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V6z"/>
+      </svg>
+    </div>
+
+    <h1>Registro de Ponto</h1>
+    <p class="subtitle">Registre sua entrada ou saída</p>
+
+    <p class="date-label">Data de Hoje</p>
+    <p class="date-display" id="date-display">—</p>
+
+    <div class="clock-wrapper">
+      <p class="clock-label">Horário Atual</p>
+      <div id="clock">00:00:00</div>
+    </div>
+
+    <button class="btn-registrar" id="btn-registrar" onclick="registrarPonto()">
+      Registrar Ponto
+    </button>
+
+    <p class="feedback" id="feedback"></p>
+
+    <div id="historico-container" style="display:none;">
+      <p class="historico-titulo">Registros de Hoje</p>
+      <ul class="historico-lista" id="historico-lista"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Relógio em tempo real
+    function atualizarRelogio() {
+      const agora = new Date();
+
+      // Horário
+      const horas = String(agora.getHours()).padStart(2, '0');
+      const minutos = String(agora.getMinutes()).padStart(2, '0');
+      const segundos = String(agora.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${horas}:${minutos}:${segundos}`;
+
+      // Data
+      const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dataFormatada = agora.toLocaleDateString('pt-BR', opcoes);
+      document.getElementById('date-display').textContent =
+        dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1);
+    }
+
+    atualizarRelogio();
+    setInterval(atualizarRelogio, 1000);
+
+    // Contagem de registros para tipo (Entrada / Saída)
+    let totalRegistros = 0;
+
+    function registrarPonto() {
+      const agora = new Date();
+      const horas = String(agora.getHours()).padStart(2, '0');
+      const minutos = String(agora.getMinutes()).padStart(2, '0');
+      const segundos = String(agora.getSeconds()).padStart(2, '0');
+      const horarioRegistrado = `${horas}:${minutos}:${segundos}`;
+
+      totalRegistros++;
+      const tipo = totalRegistros % 2 !== 0 ? 'Entrada' : 'Saída';
+
+      // Feedback
+      const feedback = document.getElementById('feedback');
+      feedback.textContent = `✓ Ponto registrado às ${horarioRegistrado}`;
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 3500);
+
+      // Histórico
+      const container = document.getElementById('historico-container');
+      container.style.display = 'block';
+
+      const lista = document.getElementById('historico-lista');
+      const item = document.createElement('li');
+      item.innerHTML = `${horarioRegistrado} <span class="tag">${tipo}</span>`;
+      lista.appendChild(item);
+    }
+  </script>
+
+</body>
+</html>
