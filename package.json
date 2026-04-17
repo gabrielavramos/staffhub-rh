@@ -2,6 +2,6 @@
 "name": "teste-pipeline",
 "version": "1.0.0",
 "scripts": {
-"test": "node test.js"
+"test": "node teste.js"
     }
 }
