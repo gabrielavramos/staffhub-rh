@@ -1,0 +1,20 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+# Instalar Node
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Instalar Node.js'
+
+# Instalar dependências (mesmo sem precisar)
+- script: npm install
+  displayName: 'Instalar dependências'
+
+# Rodar testes
+- script: npm test
+  displayName: 'Executar testes automatizados'
