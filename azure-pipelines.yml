@@ -16,5 +16,5 @@ steps:
   displayName: 'Instalar dependências'
 
 # Rodar testes
-- script: npm teste
+- script: npm test
   displayName: 'Executar testes automatizados'
