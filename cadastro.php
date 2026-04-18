@@ -4,25 +4,112 @@
 <head>
 <meta charset="UTF-8">
 <title>Cadastro</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        height: 100vh;
+    }
+
+    /* Lado esquerdo (azul) */
+    .left {
+        width: 50%;
+        background-color: #1f2c73;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .left img {
+        width: 220px;
+    }
+
+    /* Lado direito (formulário) */
+    .right {
+        width: 50%;
+        background-color: #f5f6fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-box {
+        width: 320px;
+        text-align: center;
+    }
+
+    .form-box img {
+        width: 70px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: none;
+        background-color: #e1e5ee;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background-color: #c7ccd6;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background-color: #b0b5c0;
+    }
+</style>
+
 </head>
 
 <body>
 
-<form method="POST">
+<!-- LADO ESQUERDO -->
+<div class="left">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
+</div>
 
-<input type="text" name="nome" placeholder="Nome completo" required>
+<!-- LADO DIREITO -->
+<div class="right">
+    <div class="form-box">
 
-<input type="email" name="email" placeholder="E-mail corporativo" required>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
+        <h2>StaffHub</h2>
 
-<input type="text" name="empresa" placeholder="Empresa" required>
+        <form method="POST">
 
-<input type="text" name="codigo" placeholder="Código funcionário" required>
+            <input type="text" name="nome" placeholder="Nome completo" required>
 
-<input type="password" name="senha" placeholder="Senha" required>
+            <input type="email" name="email" placeholder="E-mail corporativo" required>
 
-<button type="submit">Cadastrar</button>
+            <input type="text" name="empresa" placeholder="Empresa" required>
 
-</form>
+            <input type="text" name="codigo" placeholder="Código funcionário" required>
+
+            <input type="password" name="senha" placeholder="Senha" required>
+
+            <button type="submit">Cadastrar →</button>
+
+        </form>
+
+    </div>
+</div>
 
 <?php
 
