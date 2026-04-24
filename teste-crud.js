@@ -47,7 +47,7 @@ connection.connect((err) => {
                   if (err) throw new Error("Erro no DELETE");
 
                   console.log("DELETE OK ✔");
-                  console.log("CRUD funcionando perfeitamente 🚀");
+                  console.log("CRUD funcionando perfeitamente ");
 
                   connection.end();
                 }
