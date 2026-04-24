@@ -100,7 +100,7 @@
 
             <input type="text" name="empresa" placeholder="Empresa" required>
 
-            <input type="text" name="codigo" placeholder="Código funcionário" required>
+            <input type="number" name="codigo" placeholder="Código funcionário" required>
 
             <input type="password" name="senha" placeholder="Senha" required>
 
@@ -113,25 +113,51 @@
 
 <?php
 
-if($_POST){
+$erro = "";
 
-$nome = $_POST['nome'];
-$email = $_POST['email'];
-$empresa = $_POST['empresa'];
-$codigo = $_POST['codigo'];
-$senha = $_POST['senha'];
+if ($_POST) {
 
-$sql = "INSERT INTO membros 
-(nome,email,empresa,codigo,senha)
-VALUES 
-('$nome','$email','$empresa','$codigo','$senha')";
+    $nome = $_POST['nome'];
+    $email = $_POST['email'];
+    $empresa = $_POST['empresa'];
+    $codigo = $_POST['codigo'];
+    $senha = $_POST['senha'];
 
-mysqli_query($conn,$sql);
+    // ================= VALIDAÇÕES =================
 
-header("Location:membros.php");
+    // senha: pelo menos 2 números
+    if (!preg_match('/\d.*\d/', $senha)) {
+        $erro = "Senha inválida: mínimo 2 números";
+    }
 
+    // email
+    elseif (!str_contains($email, '@') || !str_contains($email, '.com')) {
+        $erro = "Email inválido";
+    }
+
+    // código
+    elseif (!preg_match('/^[0-9]+$/', $codigo)) {
+        $erro = "Código deve conter apenas números";
+    }
+
+    // ================= INSERT =================
+    else {
+
+        $stmt = mysqli_prepare($conn,
+            "INSERT INTO membros (nome, email, empresa, codigo, senha)
+             VALUES (?, ?, ?, ?, ?)"
+        );
+
+        mysqli_stmt_bind_param($stmt, "sssss", $nome, $email, $empresa, $codigo, $senha);
+
+        if (!mysqli_stmt_execute($stmt)) {
+            $erro = "Erro ao cadastrar";
+        } else {
+            header("Location: membros.php");
+            exit;
+        }
+    }
 }
-
 ?>
 
 </body>
