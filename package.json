@@ -1,7 +1,1 @@
-{
-"name": "teste-pipeline",
-"version": "1.0.0",
-"scripts": {
-"test": "node teste.js"
-    }
-}
+{"name":"teste-pipeline","version":"1.0.0","scripts":{"test":"node teste.js"},"dependencies":{"mysql2":"^3.22.2"}}
