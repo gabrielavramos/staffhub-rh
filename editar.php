@@ -13,7 +13,7 @@ $membro = mysqli_fetch_assoc($result);
 <head>
 <meta charset="UTF-8">
 <title>Editar Membro</title>
-
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" type="image/png">
 <style>
 
 body {

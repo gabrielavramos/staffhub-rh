@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Cadastro</title>
-
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" type="image/png">
 <style>
     body {
         margin: 0;
