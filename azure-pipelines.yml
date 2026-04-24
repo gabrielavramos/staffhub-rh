@@ -27,7 +27,7 @@ steps:
 # Esperar o MySQL subir (IMPORTANTE)
 - script: |
     echo "Esperando MySQL iniciar..."
-    sleep 15
+    sleep 25
   displayName: 'Aguardar MySQL'
 
 # Criar tabela (IMPORTANTE!)
