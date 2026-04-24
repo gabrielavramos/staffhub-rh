@@ -27,7 +27,7 @@ body {
     height: 100vh;
 }
 
-/* Lado esquerdo */
+
 .left {
     width: 40%;
     background-color: #1e2a78;
@@ -40,7 +40,7 @@ body {
     width: 200px;
 }
 
-/* Lado direito */
+
 .right {
     width: 60%;
     display: flex;
@@ -48,7 +48,7 @@ body {
     align-items: center;
 }
 
-/* Card */
+
 .card {
     background-color: white;
     padding: 30px;
@@ -56,13 +56,13 @@ body {
     width: 350px;
 }
 
-/* Título */
+
 h2 {
     text-align: center;
     margin-bottom: 20px;
 }
 
-/* Inputs */
+
 input {
     width: 100%;
     padding: 10px;
@@ -72,7 +72,7 @@ input {
     background-color: #e5e7eb;
 }
 
-/* Botão */
+
 button {
     width: 100%;
     padding: 10px;
@@ -95,12 +95,12 @@ button:hover {
 
 <div class="container">
 
-    <!-- ESQUERDA -->
+
     <div class="left">
         <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
     </div>
 
-    <!-- DIREITA -->
+
     <div class="right">
         <div class="card">
 
