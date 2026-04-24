@@ -11,10 +11,10 @@ steps:
     versionSpec: '18.x'
   displayName: 'Instalar Node.js'
 
-# Instalar dependências (mesmo sem precisar)
+# Instalar dependências
 - script: npm install
   displayName: 'Instalar dependências'
 
-# Rodar testes
-- script: npm test
-  displayName: 'Executar testes automatizados'
+# Rodar seu teste
+- script: node teste.js
+  displayName: 'Executar testes CRUD'
