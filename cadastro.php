@@ -13,7 +13,7 @@
         height: 100vh;
     }
 
-    /* Lado esquerdo (azul) */
+    
     .left {
         width: 50%;
         background-color: #1f2c73;
@@ -26,7 +26,7 @@
         width: 220px;
     }
 
-    /* Lado direito (formulário) */
+    
     .right {
         width: 50%;
         background-color: #f5f6fa;
@@ -80,12 +80,12 @@
 
 <body>
 
-<!-- LADO ESQUERDO -->
+
 <div class="left">
     <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
 </div>
 
-<!-- LADO DIREITO -->
+
 <div class="right">
     <div class="form-box">
 
