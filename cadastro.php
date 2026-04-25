@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Cadastro</title>
-<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" type="image/png">
+
 <style>
     body {
         margin: 0;
@@ -156,9 +156,13 @@ if ($_POST) {
             header("Location: membros.php");
             exit;
         }
+      );
     }
-}
-?>
+  );
+});
 
-</body>
-</html>
+// segurança contra travamento
+setTimeout(() => {
+  console.error("Timeout: teste demorou demais");
+  process.exit(1);
+}, 20000);
