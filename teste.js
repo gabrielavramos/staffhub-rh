@@ -8,11 +8,64 @@ function validarSenha(senha) {
 }
 
 function validarEmail(email) {
-  return email.includes("@") && email.includes(".com");
+  return email.includes("@") && email.endsWith(".com");
 }
 
 function validarCodigo(codigo) {
   return /^[0-9]+$/.test(codigo);
+}
+
+// ================== TESTES ==================
+
+function rodarTestesValidacao() {
+  console.log("Iniciando testes de validação...");
+
+  // TESTE CÓDIGO
+  if (validarCodigo("123")) {
+    console.log("✔ Teste código numérico passou");
+  } else {
+    console.error("❌ Teste código numérico falhou");
+    process.exit(1);
+  }
+
+  if (!validarCodigo("12A")) {
+    console.log("✔ Teste código com letra bloqueado");
+  } else {
+    console.error("❌ Teste código com letra falhou");
+    process.exit(1);
+  }
+
+  // TESTE EMAIL
+  if (validarEmail("teste@teste.com")) {
+    console.log("✔ Teste email válido passou");
+  } else {
+    console.error("❌ Teste email válido falhou");
+    process.exit(1);
+  }
+
+  if (!validarEmail("teste@teste")) {
+    console.log("✔ Teste email sem .com bloqueado");
+  } else {
+    console.error("❌ Teste email inválido falhou");
+    process.exit(1);
+  }
+
+  // TESTE SENHA
+  if (validarSenha("123")) {
+    console.log("✔ Teste senha válida passou");
+  } else {
+    console.error("❌ Teste senha válida falhou");
+    process.exit(1);
+  }
+
+  if (!validarSenha("abc")) {
+    console.log("✔ Teste senha sem número bloqueada");
+  } else {
+    console.error("❌ Teste senha inválida falhou");
+    process.exit(1);
+  }
+
+  console.log("Todos os testes de validação passaram ✔\n");
 }
 
 // ================== DADOS ==================
@@ -41,7 +94,7 @@ function validarDados(dados) {
   }
 }
 
-
+// ================== CONEXÃO ==================
 
 const connection = mysql.createConnection({
   host: "127.0.0.1",
@@ -51,7 +104,9 @@ const connection = mysql.createConnection({
   database: "staffhub"
 });
 
+// ================== EXECUÇÃO ==================
 
+rodarTestesValidacao(); // 👈 TESTES RODAM AQUI
 
 connection.connect((err) => {
   if (err) {
