@@ -13,7 +13,7 @@ $membro = mysqli_fetch_assoc($result);
 <head>
 <meta charset="UTF-8">
 <title>Editar Membro</title>
-
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" type="image/png">
 <style>
 
 body {
@@ -87,6 +87,13 @@ button:hover {
     opacity: 0.9;
 }
 
+.btn-back {
+    display: inline-block;
+    margin-bottom: 15px;
+    text-decoration: none;
+    color: #1e2a78;
+    font-weight: bold;
+}
 </style>
 
 </head>
@@ -121,6 +128,12 @@ button:hover {
                 <button>Atualizar</button>
 
             </form>
+<br>
+
+
+
+    <a href="membros.php" class="btn-back">← Voltar</a>
+
 
         </div>
     </div>

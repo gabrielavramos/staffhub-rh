@@ -41,7 +41,7 @@ function validarDados(dados) {
   }
 }
 
-// ================== CONEXÃO ==================
+
 
 const connection = mysql.createConnection({
   host: "127.0.0.1",
@@ -51,7 +51,7 @@ const connection = mysql.createConnection({
   database: "staffhub"
 });
 
-// ================== EXECUÇÃO ==================
+
 
 connection.connect((err) => {
   if (err) {
@@ -121,7 +121,7 @@ connection.connect((err) => {
                   }
 
                   console.log("DELETE OK ✔");
-                  console.log("CRUD funcionando perfeitamente 🎉");
+                  console.log("todos os testes passaram!!");
 
                   connection.end();
                   process.exit(0);
