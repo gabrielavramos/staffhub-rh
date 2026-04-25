@@ -1,160 +1,159 @@
-<?php include("conexao.php"); ?>
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<title>Cadastro</title>
+const mysql = require("mysql2");
 
-<style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        display: flex;
-        height: 100vh;
-    }
+// ================== VALIDAÇÕES ==================
 
-    
-    .left {
-        width: 50%;
-        background-color: #1f2c73;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+function validarSenha(senha) {
+  const numeros = senha.match(/\d/g);
+  return numeros && numeros.length >= 2;
+}
 
-    .left img {
-        width: 220px;
-    }
+function validarEmail(email) {
+  return email.includes("@") && email.includes(".com");
+}
 
-    
-    .right {
-        width: 50%;
-        background-color: #f5f6fa;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+function validarCodigo(codigo) {
+  return /^[0-9]+$/.test(codigo);
+}
 
-    .form-box {
-        width: 320px;
-        text-align: center;
-    }
+// ================== TESTE DO CÓDIGO ==================
 
-    .form-box img {
-        width: 70px;
-        margin-bottom: 10px;
-    }
+function testarCodigo() {
+  console.log("Iniciando teste do campo código...");
 
-    h2 {
-        margin-bottom: 20px;
-        color: #333;
-    }
+  // válido
+  if (!validarCodigo("123")) {
+    console.error("Erro: código numérico não passou ❌");
+    process.exit(1);
+  }
 
-    input {
-        width: 100%;
-        padding: 12px;
-        margin: 8px 0;
-        border: none;
-        background-color: #e1e5ee;
-        border-radius: 4px;
-        font-size: 14px;
-    }
+  console.log("Código numérico OK ✔");
 
-    button {
-        width: 100%;
-        padding: 12px;
-        margin-top: 10px;
-        background-color: #c7ccd6;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 14px;
-    }
+  // inválido
+  if (validarCodigo("12A")) {
+    console.error("Erro: código com letra passou ❌");
+    process.exit(1);
+  }
 
-    button:hover {
-        background-color: #b0b5c0;
-    }
-</style>
+  console.log("Código com letra bloqueado ✔");
+  console.log("Teste do código finalizado com sucesso ✔\n");
+}
 
-</head>
+// ================== DADOS ==================
 
-<body>
+const dados = {
+  nome: "Teste",
+  email: "teste@teste.com",
+  empresa: "Empresa",
+  codigo: "123",
+  senha: "123"
+};
 
+// ================== VALIDAÇÃO ==================
 
-<div class="left">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
-</div>
+function validarDados(dados) {
+  if (!validarSenha(dados.senha)) {
+    throw new Error("Senha inválida");
+  }
 
+  if (!validarEmail(dados.email)) {
+    throw new Error("Email inválido");
+  }
 
-<div class="right">
-    <div class="form-box">
+  if (!validarCodigo(dados.codigo)) {
+    throw new Error("Código inválido");
+  }
+}
 
-        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
-        <h2>StaffHub</h2>
+// ================== CONEXÃO ==================
 
-        <form method="POST">
+const connection = mysql.createConnection({
+  host: "127.0.0.1",
+  port: 3306,
+  user: "root",
+  password: "root",
+  database: "staffhub"
+});
 
-            <input type="text" name="nome" placeholder="Nome completo" required>
+// ================== EXECUÇÃO ==================
 
-            <input type="email" name="email" placeholder="E-mail corporativo" required>
+testarCodigo(); // 👈 roda o teste antes de tudo
 
-            <input type="text" name="empresa" placeholder="Empresa" required>
+connection.connect((err) => {
+  if (err) {
+    console.error("Erro na conexão:", err);
+    process.exit(1);
+  }
 
-            <input type="number" name="codigo" placeholder="Código funcionário" required>
+  console.log("Conectado ao banco ✔");
 
-            <input type="password" name="senha" placeholder="Senha" required>
+  try {
+    validarDados(dados);
+  } catch (error) {
+    console.error(error.message);
+    connection.end();
+    process.exit(1);
+  }
 
-            <button type="submit">Cadastrar →</button>
+  // CREATE
+  connection.query(
+    "INSERT INTO membros (nome, email, empresa, codigo, senha) VALUES (?, ?, ?, ?, ?)",
+    [dados.nome, dados.email, dados.empresa, dados.codigo, dados.senha],
+    (err, result) => {
+      if (err) {
+        console.error("Erro no CREATE:", err);
+        connection.end();
+        process.exit(1);
+      }
 
-        </form>
+      const id = result.insertId;
+      console.log("CREATE OK ✔");
 
-    </div>
-</div>
+      // READ
+      connection.query(
+        "SELECT * FROM membros WHERE id = ?",
+        [id],
+        (err, rows) => {
+          if (err || rows.length === 0) {
+            console.error("Erro no READ:", err);
+            connection.end();
+            process.exit(1);
+          }
 
-<?php
+          console.log("READ OK ✔");
 
-$erro = "";
+          // UPDATE
+          connection.query(
+            "UPDATE membros SET nome = ? WHERE id = ?",
+            ["Teste Atualizado", id],
+            (err) => {
+              if (err) {
+                console.error("Erro no UPDATE:", err);
+                connection.end();
+                process.exit(1);
+              }
 
-if ($_POST) {
+              console.log("UPDATE OK ✔");
 
-    $nome = $_POST['nome'];
-    $email = $_POST['email'];
-    $empresa = $_POST['empresa'];
-    $codigo = $_POST['codigo'];
-    $senha = $_POST['senha'];
+              // DELETE
+              connection.query(
+                "DELETE FROM membros WHERE id = ?",
+                [id],
+                (err) => {
+                  if (err) {
+                    console.error("Erro no DELETE:", err);
+                    connection.end();
+                    process.exit(1);
+                  }
 
-    // ================= VALIDAÇÕES =================
+                  console.log("DELETE OK ✔");
+                  console.log("todos os testes passaram!!");
 
-    // senha: pelo menos 2 números
-    if (!preg_match('/\d.*\d/', $senha)) {
-        $erro = "Senha inválida: mínimo 2 números";
-    }
-
-    // email
-    elseif (!str_contains($email, '@') || !str_contains($email, '.com')) {
-        $erro = "Email inválido";
-    }
-
-    // código
-    elseif (!preg_match('/^[0-9]+$/', $codigo)) {
-        $erro = "Código deve conter apenas números";
-    }
-
-    // ================= INSERT =================
-    else {
-
-        $stmt = mysqli_prepare($conn,
-            "INSERT INTO membros (nome, email, empresa, codigo, senha)
-             VALUES (?, ?, ?, ?, ?)"
-        );
-
-        mysqli_stmt_bind_param($stmt, "sssss", $nome, $email, $empresa, $codigo, $senha);
-
-        if (!mysqli_stmt_execute($stmt)) {
-            $erro = "Erro ao cadastrar";
-        } else {
-            header("Location: membros.php");
-            exit;
+                  connection.end();
+                  process.exit(0);
+                }
+              );
+            }
+          );
         }
       );
     }
