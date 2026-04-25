@@ -24,14 +24,14 @@ function rodarTestesValidacao() {
   if (validarCodigo("123")) {
     console.log("✔ Teste código numérico passou");
   } else {
-    console.error("❌ Teste código numérico falhou");
+    console.error(" Teste código numérico falhou");
     process.exit(1);
   }
 
   if (!validarCodigo("12A")) {
     console.log("✔ Teste código com letra bloqueado");
   } else {
-    console.error("❌ Teste código com letra falhou");
+    console.error("Teste código com letra falhou");
     process.exit(1);
   }
 
@@ -39,14 +39,14 @@ function rodarTestesValidacao() {
   if (validarEmail("teste@teste.com")) {
     console.log("✔ Teste email válido passou");
   } else {
-    console.error("❌ Teste email válido falhou");
+    console.error("Teste email válido falhou");
     process.exit(1);
   }
 
   if (!validarEmail("teste@teste")) {
     console.log("✔ Teste email sem .com bloqueado");
   } else {
-    console.error("❌ Teste email inválido falhou");
+    console.error("Teste email inválido falhou");
     process.exit(1);
   }
 
@@ -54,14 +54,14 @@ function rodarTestesValidacao() {
   if (validarSenha("123")) {
     console.log("✔ Teste senha válida passou");
   } else {
-    console.error("❌ Teste senha válida falhou");
+    console.error("Teste senha válida falhou");
     process.exit(1);
   }
 
   if (!validarSenha("abc")) {
     console.log("✔ Teste senha sem número bloqueada");
   } else {
-    console.error("❌ Teste senha inválida falhou");
+    console.error("Teste senha inválida falhou");
     process.exit(1);
   }
 
@@ -106,7 +106,7 @@ const connection = mysql.createConnection({
 
 // ================== EXECUÇÃO ==================
 
-rodarTestesValidacao(); // 👈 TESTES RODAM AQUI
+rodarTestesValidacao(); 
 
 connection.connect((err) => {
   if (err) {
