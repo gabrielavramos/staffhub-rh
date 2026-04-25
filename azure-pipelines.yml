@@ -1,5 +1,5 @@
 trigger:
-- main
+  - main
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -14,109 +14,55 @@ services:
       - 3306:3306
 
 steps:
-# Instalar Node
-- task: NodeTool@0
-  inputs:
-    versionSpec: '18.x'
-  displayName: 'Instalar Node.js'
+  # Instalar Node
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '18.x'
+    displayName: 'Instalar Node.js'
 
-# Instalar dependências
-- script: npm install
-  displayName: 'Instalar dependências'
+  # Instalar dependências
+  - script: npm install
+    displayName: 'Instalar dependências'
 
-# Esperar o MySQL subir (IMPORTANTE)
-- script: |
-    echo "Esperando MySQL iniciar..."
-    sleep 25
-  displayName: 'Aguardar MySQL'
+  # Esperar o MySQL subir (IMPORTANTE)
+  - script: |
+      echo "Esperando MySQL iniciar..."
+      sleep 25
+    displayName: 'Aguardar MySQL'
 
-# Criar tabela (IMPORTANTE!)
-- script: |
-    sudo apt-get update
-    sudo apt-get install -y mysql-client
+  # Criar tabela (IMPORTANTE!)
+  - script: |
+      sudo apt-get update
+      sudo apt-get install -y mysql-client
 
-    mysql -h 127.0.0.1 -u root -proot -e "
-      USE staffhub;
-      CREATE TABLE IF NOT EXISTS membros (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        nome VARCHAR(255),
-        email VARCHAR(255),
-        empresa VARCHAR(255),
-        codigo VARCHAR(50),
-        senha VARCHAR(255)
-      );
-    "
-  displayName: 'Criar tabela membros'
+      mysql -h 127.0.0.1 -u root -proot -e "
+        USE staffhub;
+        CREATE TABLE IF NOT EXISTS membros (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          nome VARCHAR(255),
+          email VARCHAR(255),
+          empresa VARCHAR(255),
+          codigo VARCHAR(50),
+          senha VARCHAR(255)
+        );
+      "
+    displayName: 'Criar tabela membros'
 
-# Rodar teste
-- script: node teste.js
-  displayName: 'Executar testes CRUD'
+  # Rodar teste
+  - script: node teste.js
+    displayName: 'Executar testes CRUD'
 
-trigger:
-- main
+  # Login no Docker Hub
+  - script: |
+      echo $(DOCKER_PASSWORD) | docker login -u $(DOCKER_USERNAME) --password-stdin
+    displayName: 'Login no Docker Hub'
 
-pool:
-  vmImage: 'ubuntu-latest'
+  # Build da imagem com tag
+  - script: |
+      docker build -t $(DOCKER_USERNAME)/meu-projeto:latest .
+    displayName: 'Build da imagem Docker'
 
-services:
-  mysql:
-    image: mysql:8
-    env:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: staffhub
-    ports:
-      - 3306:3306
-
-steps:
-# Instalar Node
-- task: NodeTool@0
-  inputs:
-    versionSpec: '18.x'
-  displayName: 'Instalar Node.js'
-
-# Instalar dependências
-- script: npm install
-  displayName: 'Instalar dependências'
-
-# Esperar o MySQL subir (IMPORTANTE)
-- script: |
-    echo "Esperando MySQL iniciar..."
-    sleep 25
-  displayName: 'Aguardar MySQL'
-
-# Criar tabela (IMPORTANTE!)
-- script: |
-    sudo apt-get update
-    sudo apt-get install -y mysql-client
-
-    mysql -h 127.0.0.1 -u root -proot -e "
-      USE staffhub;
-      CREATE TABLE IF NOT EXISTS membros (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        nome VARCHAR(255),
-        email VARCHAR(255),
-        empresa VARCHAR(255),
-        codigo VARCHAR(50),
-        senha VARCHAR(255)
-      );
-    "
-  displayName: 'Criar tabela membros'
-
-# Rodar teste
-- script: node teste.js
-  displayName: 'Executar testes CRUD'
-
-# 3. Login no Docker Hub
-- script: |
-    echo $(DOCKER_PASSWORD) | docker login -u $(DOCKER_USERNAME) --password-stdin
-  displayName: 'Login no Docker Hub'
-
-# 4. Build da imagem com tag
-- script: |
-    docker build -t $(DOCKER_USERNAME)/meu-projeto:latest .
-  displayName: 'Build da imagem Docker'
-
-# 5. Push para o Docker Hub
-- script: |
-    docker push $(DOCKER_USERNAME)/meu-projeto:latest
-  displayName: 'Publicar imagem no Docker Hub'
+  # Push para o Docker Hub
+  - script: |
+      docker push $(DOCKER_USERNAME)/meu-projeto:latest
+    displayName: 'Publicar imagem no Docker Hub'
