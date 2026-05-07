@@ -1,183 +1,156 @@
 <?php
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
-
 include("conexao.php");
 
-if (!isset($_GET['id'])) {
-    die("ID não informado");
-}
+$id = $_GET['id'];
 
-$id = intval($_GET['id']);
+if (isset($_POST['confirmar'])) {
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $sql = "DELETE FROM membros WHERE id = $id";
-    
-    if (mysqli_query($conn, $sql)) {
-        header("Location: membros.php");
-        exit;
-    } else {
-        $erro = "Erro ao excluir: " . mysqli_error($conn);
-    }
+    $stmt = mysqli_prepare($conn,
+        "DELETE FROM membros WHERE id = ?"
+    );
+
+    mysqli_stmt_bind_param($stmt, "i", $id);
+
+    mysqli_stmt_execute($stmt);
+
+    header("Location: membros.php");
+    exit;
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Excluir Membro</title>
-<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" type="image/png">
+<title>Excluir membro</title>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Georgia, serif;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
 }
 
-body {
-    display: flex;
-    height: 100vh;
+body{
+    display:flex;
+    height:100vh;
+    background:#f5f6fa;
 }
 
-/* ESQUERDA */
-.left {
-    width: 50%;
-    background-color: #0d1b5e;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* LADO ESQUERDO */
+
+.left{
+    width:50%;
+    background:#1f2c73;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
-.left img {
-    width: 250px;
+.left img{
+    width:250px;
 }
 
-/* DIREITA */
-.right {
-    width: 50%;
-    background-color: #f4f4f4;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+/* LADO DIREITO */
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
-/* LOGO */
-.logo {
-    text-align: center;
-    margin-bottom: 30px;
+.card{
+    width:350px;
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    text-align:center;
 }
 
-.logo img {
-    width: 100px;
+.card h1{
+    margin-bottom:15px;
+    color:#1f2c73;
 }
 
-.logo h1 {
-    font-weight: normal;
-}
-
-/* TEXTO */
-.texto {
-    margin-bottom: 20px;
-    color: #333;
+.card p{
+    margin-bottom:30px;
+    color:#555;
+    font-size:16px;
 }
 
 /* BOTÕES */
-.btn {
-    width: 260px;
-    padding: 12px;
-    margin: 8px 0;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    position: relative;
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    margin-top:10px;
+    transition:0.2s;
 }
 
-/* botão excluir */
-.btn-delete {
-    background-color: #c94c4c;
-    color: white;
+.btn-danger{
+    background:#e74c3c;
+    color:white;
 }
 
-.btn-delete:hover {
-    background-color: #a73737;
+.btn-danger:hover{
+    background:#c0392b;
 }
 
-/* botão cancelar */
-.btn-cancel {
-    background-color: #aeb8cf;
+.btn-secondary{
+    background:#dcdde1;
+    color:#333;
 }
 
-.btn-cancel:hover {
-    background-color: #8f9bb8;
+.btn-secondary:hover{
+    background:#b2bec3;
 }
 
-/* seta padrão */
-.btn::after {
-    content: ">|";
-    position: absolute;
-    right: 15px;
+a{
+    text-decoration:none;
 }
 
-/* erro */
-.erro {
-    color: red;
-    margin-bottom: 10px;
-}
-
-/* rodapé */
-.footer {
-    position: absolute;
-    bottom: 20px;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 40px;
-    font-size: 14px;
-    color: #333;
-}
 </style>
 </head>
 
 <body>
 
 <div class="left">
-    <img src="pinguim-branco.png" alt="Logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png">
 </div>
 
 <div class="right">
 
-    <div class="logo">
-        <img src="pinguim-preto.png" alt="Logo">
-        <h1>StaffHub</h1>
-    </div>
+    <div class="card">
 
-    <div class="texto">
-        Tem certeza que deseja excluir este colaborador?
-    </div>
+        <h1>Excluir membro</h1>
 
-    <?php if (isset($erro)) : ?>
-        <div class="erro"><?php echo $erro; ?></div>
-    <?php endif; ?>
+        <p>Tem certeza que deseja excluir este colaborador?</p>
 
-    <form method="post">
-        <button type="submit" class="btn btn-delete">
-            Confirmar exclusão
-        </button>
-    </form>
+        <form method="POST">
 
-    <a href="membros.php">
-        <button class="btn btn-cancel">
-            Cancelar
-        </button>
-    </a>
+            <button
+                type="submit"
+                name="confirmar"
+                class="btn btn-danger">
+                Confirmar exclusão
+            </button>
 
-    <div class="footer">
-        <span>Versão 1.0</span>
-        <span>Fale conosco ☎</span>
+        </form>
+
+        <a href="membros.php">
+            <button class="btn btn-secondary">
+                Cancelar
+            </button>
+        </a>
+
     </div>
 
 </div>
