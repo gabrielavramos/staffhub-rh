@@ -195,3 +195,11 @@ setTimeout(() => {
   console.error("Timeout: teste demorou demais");
   process.exit(1);
 }, 20000);
+
+// TESTE ADICIONAL (Criado no final do arquivo)
+console.log("Iniciando Teste Adicional...");
+if (validarSenha("abc12")) {
+  console.log("✔ Teste extra de senha (abc12) válido passou!");
+} else {
+  console.error("Teste extra falhou");
+}
