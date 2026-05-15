@@ -64,5 +64,7 @@ steps:
 
   # Push para o Docker Hub
   - script: |
-      docker push $(DOCKER_USERNAME)/meu-projeto:latest
+     docker push $(DOCKER_USERNAME)/meu-projeto:latest
+     condition: always() 
+
     displayName: 'Publicar imagem no Docker Hub'
