@@ -66,5 +66,10 @@ steps:
   - script: |
      docker push $(DOCKER_USERNAME)/meu-projeto:latest
      condition: always() 
+     command: ["docker", "push", "minha-app:latest"]
+     depends_on:
+      tester:
+        condition: service_completed_successfully # Só roda se 'tester' passar
+
 
     displayName: 'Publicar imagem no Docker Hub'
