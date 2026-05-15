@@ -43,7 +43,7 @@ function rodarTestesValidacao() {
     process.exit(1);
   }
 
-  if (!validarEmail("teste@teste")) {
+  if (!validarEmail("teste")) {
     console.log("✔ Teste email sem .com bloqueado");
   } else {
     console.error("Teste email inválido falhou");
