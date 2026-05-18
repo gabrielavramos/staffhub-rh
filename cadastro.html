@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro - StaffHub</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Lado esquerdo */
+    .left {
+      width: 50%;
+      background-color: #0d1b6b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .left img {
+      width: 220px;
+    }
+
+    /* Lado direito */
+    .right {
+      width: 50%;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .register-box {
+      width: 340px;
+      text-align: center;
+    }
+
+    .register-box img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .register-box h2 {
+      margin-bottom: 5px;
+    }
+
+    .register-box p {
+      font-size: 12px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-group {
+      margin-bottom: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background-color: #cfd8e6;
+      outline: none;
+      border-radius: 4px;
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #cfd8e6;
+      border: none;
+      cursor: pointer;
+      margin-top: 5px;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    .register-btn:hover {
+      background-color: #b8c4d9;
+    }
+
+    .login-link {
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .login-link a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Lado esquerdo -->
+  <div class="left">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Linux Tux">
+  </div>
+
+  <!-- Lado direito -->
+  <div class="right">
+
+    <div class="register-box">
+
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
+
+      <h2>StaffHub</h2>
+      <p>Crie sua conta:</p>
+
+      <form action="cadastro.php" method="POST">
+
+        <div class="input-group">
+          <input type="text" name="nome" placeholder="Nome completo" required>
+        </div>
+
+        <div class="input-group">
+          <input type="email" name="email" placeholder="E-mail corporativo" required>
+        </div>
+
+        <div class="input-group">
+          <input type="text" name="empresa" placeholder="Empresa" required>
+        </div>
+
+        <div class="input-group">
+          <input type="number" name="codigo" placeholder="Código funcionário" required>
+        </div>
+
+        <div class="input-group">
+          <input type="text" name="cargo" placeholder="Cargo" required>
+        </div>
+
+        <div class="input-group">
+          <input type="text" name="telefone" placeholder="Telefone" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="senha" placeholder="Senha" required>
+        </div>
+
+        <button type="submit" class="register-btn">
+          Cadastrar →
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        <a href="login.html">Já possui conta? Entrar</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
