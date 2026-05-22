@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: meu-projeto-deployment
+spec:
+replicas: 2
+selector:
+matchLabels:
+app: meu-projeto
+template:
+metadata:
+labels:
+app: meu-projeto
+spec:
+containers:
+- name: meu-projeto
+image: usuario/meu-projeto:latest
+ports:
+- containerPort: 3000
+Entendendo o deployment.yaml
+apiVersion
+Versão da API do Kubernetes.
+kind
+Tipo do recurso. Neste caso:
+kind: Deployment
+replicas
+Quantidade de Pods.
+replicas: 2
+O Kubernetes manterá 2 containers executando.
+image
+Imagem Docker que será usada.
+image: usuario/meu-projeto:latest
+containerPort
+Porta da aplicação dentro do container.
+containerPort: 3000
