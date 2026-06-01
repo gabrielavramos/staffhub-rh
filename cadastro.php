@@ -11,24 +11,24 @@ if ($_POST) {
     $codigo = $_POST['codigo'];
     $senha = $_POST['senha'];
 
-    // ================= VALIDAÇÕES =================
+    
 
-    // senha: pelo menos 2 números
+    
     if (!preg_match('/\d.*\d/', $senha)) {
-        $erro = "Senha inválida: mínimo 2 números";
+        $erro = "Senha inválida: escreva no mínimo 2 números";
     }
 
-    // email: precisa terminar com .com
+    
     elseif (!str_contains($email, '@') || !str_ends_with($email, '.com')) {
         $erro = "Email inválido (deve conter @ e terminar com .com)";
     }
 
-    // código: apenas números
+    
     elseif (!preg_match('/^[0-9]+$/', $codigo)) {
-        $erro = "Código deve conter apenas números";
+        $erro = "Código deve conter somente números";
     }
 
-    // ================= INSERT =================
+    
     else {
 
         $stmt = mysqli_prepare($conn,
@@ -133,7 +133,7 @@ button:hover {
 
         <h2>StaffHub</h2>
 
-        <!-- mensagem de erro -->
+        
         <?php if ($erro) echo "<p class='erro'>$erro</p>"; ?>
 
         <form method="POST">
@@ -144,7 +144,7 @@ button:hover {
 
             <input type="text" name="empresa" placeholder="Empresa" required>
 
-            <!-- apenas números -->
+            
             <input type="number" name="codigo" placeholder="Código funcionário" required>
 
             <input type="password" name="senha" placeholder="Senha" required>
