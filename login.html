@@ -1,131 +1,209 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>Login - StaffHub</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - StaffHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+}
+
+/* Lado esquerdo */
+.left{
+    width:50%;
+    background: linear-gradient(135deg, #0d1b6b, #1f4bb8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.left img{
+    width:280px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+/* Lado direito */
+.right{
+    width:50%;
+    background:#f5f7fb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Card Login */
+.login-box{
+    width:380px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.login-box img{
+    width:90px;
+    margin-bottom:15px;
+}
+
+.login-box h2{
+    color:#0d1b6b;
+    margin-bottom:8px;
+    font-size:30px;
+}
+
+.login-box p{
+    color:#666;
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#e8edf8;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    box-shadow:0 0 0 3px rgba(31,75,184,0.2);
+}
+
+/* Botão */
+.login-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg, #0d1b6b, #1f4bb8);
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(13,27,107,0.3);
+}
+
+/* Links */
+.forgot{
+    margin-top:15px;
+    font-size:13px;
+}
+
+.forgot a{
+    text-decoration:none;
+    color:#0d1b6b;
+    font-weight:500;
+}
+
+.forgot a:hover{
+    text-decoration:underline;
+}
+
+.register{
+    margin-top:10px;
+    font-size:13px;
+}
+
+.register a{
+    text-decoration:none;
+    color:#555;
+}
+
+.register a:hover{
+    text-decoration:underline;
+}
+
+/* Responsivo */
+@media (max-width: 768px){
+
+    body{
+        flex-direction:column;
     }
 
-    body {
-      height: 100vh;
-      display: flex;
+    .left,
+    .right{
+        width:100%;
+        height:50vh;
     }
 
-    /* Lado esquerdo */
-    .left {
-      width: 50%;
-      background-color: #0d1b6b;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .login-box{
+        width:90%;
+        max-width:380px;
     }
+}
 
-    .left img {
-      width: 200px;
-    }
-
-    /* Lado direito */
-    .right {
-      width: 50%;
-      background-color: #f2f2f2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .login-box {
-      width: 300px;
-      text-align: center;
-    }
-
-    .login-box img {
-      width: 80px;
-      margin-bottom: 10px;
-    }
-
-    .login-box h2 {
-      margin-bottom: 5px;
-    }
-
-    .login-box p {
-      font-size: 12px;
-      margin-bottom: 20px;
-      color: #333;
-    }
-
-    .input-group {
-      margin-bottom: 10px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      background-color: #cfd8e6;
-      outline: none;
-    }
-
-    .login-btn {
-      width: 100%;
-      padding: 10px;
-      background-color: #cfd8e6;
-      border: none;
-      cursor: pointer;
-      margin-top: 5px;
-    }
-
-    .login-btn:hover {
-      background-color: #b8c4d9;
-    }
-
-    .forgot {
-      margin-top: 10px;
-      font-size: 12px;
-    }
-
-    .forgot a {
-      text-decoration: none;
-      color: #333;
-    }
-
-    .forgot a:hover {
-      text-decoration: underline;
-    }
-  </style>
+</style>
 </head>
+
 <body>
 
-  <div class="left">
-    <!-- Substitua pela imagem do Tux -->
-    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Linux Tux">
-  </div>
-
-  <div class="right">
-    <div class="login-box">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
-      <h2>StaffHub</h2>
-      <p>Faça seu login:</p>
-
-      <div class="input-group">
-        <input type="text" placeholder="CPF/Email">
-      </div>
-
-      <div class="input-group">
-        <input type="password" placeholder="Senha">
-      </div>
-
-      <button class="login-btn">Acessar →</button>
-
-      <div class="forgot">
-        <a href="#">Esqueceu a senha?</a>
-      </div>
+    <div class="left">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Linux Tux">
     </div>
-  </div>
+
+    <div class="right">
+
+        <div class="login-box">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
+
+            <h2>StaffHub</h2>
+
+            <p>Faça login para acessar o sistema.</p>
+                <form action="login.php" method="POST">
+
+                    <div class="input-group">
+                    <input type="email" name="email" placeholder="E-mail" required>
+                    </div>
+
+                    <div class="input-group">
+                    <input type="password" name="senha" placeholder="Senha" required>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        Entrar →
+                    </button>
+
+                </form>
+
+            <div class="forgot">
+                <a href="#">Esqueceu sua senha?</a>
+            </div>
+
+            <div class="register">
+                <a href="cadastro.html">
+                    Ainda não possui uma conta? Cadastre-se
+                </a>
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

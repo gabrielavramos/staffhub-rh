@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StaffHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+}
+
+/* Lado esquerdo */
+.left{
+    width:50%;
+    background: linear-gradient(135deg, #0d1b6b, #1f4bb8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.left img{
+    width:280px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+/* Lado direito */
+.right{
+    width:50%;
+    background:#f5f7fb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.register-box{
+    background:white;
+    width:380px;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.register-box img{
+    width:90px;
+    margin-bottom:15px;
+}
+
+.register-box h2{
+    color:#0d1b6b;
+    margin-bottom:8px;
+    font-size:30px;
+}
+
+.register-box p{
+    color:#666;
+    margin-bottom:30px;
+    line-height:1.5;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-bottom:12px;
+    transition:0.3s;
+}
+
+/* Botão principal */
+.btn-register{
+    background:#0d1b6b;
+    color:white;
+}
+
+.btn-register:hover{
+    background:#13278d;
+    transform:translateY(-2px);
+}
+
+/* Botão secundário */
+.btn-login{
+    background:#e8edf8;
+    color:#0d1b6b;
+}
+
+.btn-login:hover{
+    background:#d7e0f3;
+    transform:translateY(-2px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="left">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Linux Tux">
+</div>
+
+<div class="right">
+
+    <div class="register-box">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
+
+        <h2>StaffHub</h2>
+
+        <p>
+            Bem-vindo ao seu sistema de gerenciamento.
+            Escolha uma opção para continuar.
+        </p>
+
+        <a href="cadastro.html" class="btn btn-register">
+            Criar Conta
+        </a>
+
+        <a href="login.html" class="btn btn-login">
+            Entrar
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
