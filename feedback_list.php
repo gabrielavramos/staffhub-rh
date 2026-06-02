@@ -1,7 +1,7 @@
 <?php
 include("conexao.php");
 
-$q = "SELECT f.id, f.texto, f.data_hora, f.autor_id, f.destinatario_id,
+$q = "SELECT f.id, f.texto, f.data_hora, f.autor_id, f.destinatario_id, f.nome AS nome_backup,
     a.nome AS autor_nome, d.nome AS destinatario_nome
     FROM feedbacks f
     LEFT JOIN membros a ON f.autor_id = a.id
@@ -51,7 +51,7 @@ th{ background:#f0f0f5 }
             <tbody>
             <?php while ($row = mysqli_fetch_assoc($res)): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($row['autor_nome'] ?? '—'); ?></td>
+                    <td><?php echo htmlspecialchars($row['autor_nome'] ?? ($row['nome_backup'] ?? '—')); ?></td>
                     <td><?php echo htmlspecialchars($row['destinatario_nome'] ?? '—'); ?></td>
                     <td><?php echo nl2br(htmlspecialchars($row['texto'])); ?></td>
                     <td><?php

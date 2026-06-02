@@ -25,16 +25,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erro = "Selecione o autor (apenas membros podem enviar feedback).";
     } else {
         // insert with autor_id required
-        $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id) VALUES (?, ?, ?)");
-        if (!$stmt) {
-            $erro = "Erro no banco: " . mysqli_error($conn);
-        } else {
-            mysqli_stmt_bind_param($stmt, "sii", $mensagem, $autor_id, $destinatario_id);
-            if (mysqli_stmt_execute($stmt)) {
-                $success = true;
-                mysqli_stmt_close($stmt);
+        // fetch autor name to store as historical backup (if column exists)
+        $autor_nome = null;
+        $rres = mysqli_query($conn, "SELECT nome FROM membros WHERE id = " . intval($autor_id) . " LIMIT 1");
+        if ($rres && $ar = mysqli_fetch_assoc($rres)) {
+            $autor_nome = $ar['nome'];
+        }
+
+        // check if 'nome' column exists in feedbacks
+        $has_nome = false;
+        $colres = mysqli_query($conn, "SHOW COLUMNS FROM feedbacks LIKE 'nome'");
+        if ($colres && mysqli_num_rows($colres) > 0) {
+            $has_nome = true;
+        }
+
+        if ($has_nome) {
+            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id, nome) VALUES (?, ?, ?, ?)");
+            if (!$stmt) {
+                $erro = "Erro no banco: " . mysqli_error($conn);
             } else {
-                $erro = "Erro ao enviar feedback.";
+                mysqli_stmt_bind_param($stmt, "siis", $mensagem, $autor_id, $destinatario_id, $autor_nome);
+                if (mysqli_stmt_execute($stmt)) {
+                    $success = true;
+                    mysqli_stmt_close($stmt);
+                } else {
+                    $erro = "Erro ao enviar feedback.";
+                }
+            }
+        } else {
+            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id) VALUES (?, ?, ?)");
+            if (!$stmt) {
+                $erro = "Erro no banco: " . mysqli_error($conn);
+            } else {
+                mysqli_stmt_bind_param($stmt, "sii", $mensagem, $autor_id, $destinatario_id);
+                if (mysqli_stmt_execute($stmt)) {
+                    $success = true;
+                    mysqli_stmt_close($stmt);
+                } else {
+                    $erro = "Erro ao enviar feedback.";
+                }
             }
         }
     }
