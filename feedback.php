@@ -4,30 +4,55 @@ include("conexao.php");
 $erro = "";
 $success = false;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nome = trim($_POST['nome'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $assunto = trim($_POST['assunto'] ?? '');
-    $mensagem = trim($_POST['mensagem'] ?? '');
-    $avaliacao = isset($_POST['avaliacao']) ? (int)$_POST['avaliacao'] : null;
+// carregar membros para associação (autor/destinatário)
+$membros = [];
+$rs = mysqli_query($conn, "SELECT id, nome FROM membros ORDER BY nome ASC");
+if ($rs) {
+    while ($r = mysqli_fetch_assoc($rs)) $membros[] = $r;
+}
 
-    if ($nome === '' || $email === '' || $mensagem === '') {
-        $erro = "Preencha nome, e-mail e mensagem.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erro = "E-mail inválido.";
-    } elseif ($avaliacao !== null && ($avaliacao < 1 || $avaliacao > 5)) {
-        $erro = "Avaliação deve ser entre 1 e 5.";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $mensagem = trim($_POST['mensagem'] ?? '');
+    $destinatario_id = isset($_POST['destinatario_id']) ? (int)$_POST['destinatario_id'] : 0;
+    // autor_id optional (if provided)
+    $autor_id = isset($_POST['autor_id']) && $_POST['autor_id'] !== '' ? (int)$_POST['autor_id'] : null;
+    $nome_autor = trim($_POST['nome_autor'] ?? '');
+
+    if ($mensagem === '') {
+        $erro = "Preencha a mensagem.";
+    } elseif ($destinatario_id <= 0) {
+        $erro = "Selecione o funcionário associado ao feedback.";
+    } elseif (!$autor_id && $nome_autor === '') {
+        $erro = "Preencha o nome do autor ou selecione um membro.";
     } else {
-        $stmt = mysqli_prepare($conn, "INSERT INTO feedback (nome, email, assunto, mensagem, avaliacao) VALUES (?, ?, ?, ?, ?)");
-        if (!$stmt) {
-            $erro = "Erro no banco: " . mysqli_error($conn);
-        } else {
-            mysqli_stmt_bind_param($stmt, "ssssi", $nome, $email, $assunto, $mensagem, $avaliacao);
-            if (mysqli_stmt_execute($stmt)) {
-                $success = true;
-                mysqli_stmt_close($stmt);
+        if ($autor_id) {
+            // insert with autor_id; store nome_autor as optional backup (nullable)
+            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id, nome) VALUES (?, ?, ?, ?)");
+            if (!$stmt) {
+                $erro = "Erro no banco: " . mysqli_error($conn);
             } else {
-                $erro = "Erro ao enviar feedback.";
+                $nome_param = $nome_autor !== '' ? $nome_autor : null;
+                mysqli_stmt_bind_param($stmt, "siss", $mensagem, $autor_id, $destinatario_id, $nome_param);
+                if (mysqli_stmt_execute($stmt)) {
+                    $success = true;
+                    mysqli_stmt_close($stmt);
+                } else {
+                    $erro = "Erro ao enviar feedback.";
+                }
+            }
+        } else {
+            // insert with nome fallback and no autor_id
+            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, destinatario_id, nome) VALUES (?, ?, ?)");
+            if (!$stmt) {
+                $erro = "Erro no banco: " . mysqli_error($conn);
+            } else {
+                mysqli_stmt_bind_param($stmt, "sis", $mensagem, $destinatario_id, $nome_autor);
+                if (mysqli_stmt_execute($stmt)) {
+                    $success = true;
+                    mysqli_stmt_close($stmt);
+                } else {
+                    $erro = "Erro ao enviar feedback.";
+                }
             }
         }
     }
@@ -37,50 +62,122 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <title>Enviar Feedback</title>
-    <style>
-    body{font-family:Arial, sans-serif;background:#f5f6fa;padding:40px}
-    .box{max-width:600px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.06)}
-    input, textarea, select{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:4px}
-    button{padding:12px 16px;background:#1f2c73;color:#fff;border:0;border-radius:4px;cursor:pointer}
-    .erro{color:red}
-    .success{color:green}
-    </style>
+<meta charset="UTF-8">
+<title>Enviar Feedback</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+}
+
+.left {
+    width: 50%;
+    background-color: #1f2c73;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.left img {
+    width: 220px;
+}
+
+.right {
+    width: 50%;
+    background-color: #f5f6fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-box {
+    width: 360px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    background-color: #e1e5ee;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #c7ccd6;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover { background-color: #b0b5c0; }
+
+.erro { color: red; font-size: 14px; }
+.success { color: green; font-size: 14px; }
+</style>
 </head>
+
 <body>
-<div class="box">
-    <h2>Enviar Feedback</h2>
-    <?php if ($erro) echo '<p class="erro">' . htmlspecialchars($erro) . '</p>'; ?>
-    <?php if ($success) echo '<p class="success">Obrigado pelo feedback!</p>'; ?>
 
-    <form method="POST" action="">
-        <label>Nome</label>
-        <input type="text" name="nome" required value="<?php echo htmlspecialchars($_POST['nome'] ?? ''); ?>">
-
-        <label>E-mail</label>
-        <input type="email" name="email" required value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
-
-        <label>Assunto (opcional)</label>
-        <input type="text" name="assunto" value="<?php echo htmlspecialchars($_POST['assunto'] ?? ''); ?>">
-
-        <label>Mensagem</label>
-        <textarea name="mensagem" rows="6" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
-
-        <label>Avaliação (1-5)</label>
-        <select name="avaliacao">
-            <option value="">--</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-        </select>
-
-        <button type="submit">Enviar</button>
-    </form>
-
-    <p><a href="feedback_list.php">Ver feedbacks</a></p>
+<div class="left">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="logo">
 </div>
+
+<div class="right">
+    <div class="form-box">
+
+        <h2>StaffHub - Feedback</h2>
+
+        <?php if ($erro) echo '<p class="erro">' . htmlspecialchars($erro) . '</p>'; ?>
+        <?php if ($success) echo '<p class="success">Obrigado pelo feedback!</p>'; ?>
+
+        <form method="POST" action="">
+
+            <input type="text" name="nome" placeholder="Nome" required value="<?php echo htmlspecialchars($_POST['nome'] ?? ''); ?>">
+
+            <input type="email" name="email" placeholder="E-mail" required value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
+
+            <textarea name="mensagem" placeholder="Sua mensagem" rows="6" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
+
+            <label style="display:block;text-align:left;margin-top:6px">Funcionário (destinatário)</label>
+            <select name="destinatario_id" required>
+                <option value="">-- selecione --</option>
+                <?php foreach ($membros as $m): ?>
+                    <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['destinatario_id']) && $_POST['destinatario_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
+                <?php endforeach; ?>
+            </select>
+
+            <label style="display:block;text-align:left;margin-top:6px">Autor (opcional)</label>
+            <select name="autor_id">
+                <option value="">-- não informar --</option>
+                <?php foreach ($membros as $m): ?>
+                    <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['autor_id']) && $_POST['autor_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
+                <?php endforeach; ?>
+            </select>
+
+            <label style="display:block;text-align:left;margin-top:6px">Nome do autor (se não for membro)</label>
+            <input type="text" name="nome_autor" placeholder="Nome do autor" value="<?php echo htmlspecialchars($_POST['nome_autor'] ?? ''); ?>">
+
+            <button type="submit">Enviar →</button>
+
+        </form>
+
+        <p style="margin-top:12px"><a href="feedback_list.php">Ver feedbacks</a></p>
+
+    </div>
+</div>
+
 </body>
 </html>
