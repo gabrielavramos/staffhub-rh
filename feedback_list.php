@@ -51,7 +51,7 @@ th{ background:#f0f0f5 }
             <tbody>
             <?php while ($row = mysqli_fetch_assoc($res)): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($row['autor_nome'] ?? ($row['nome'] ?? '—')); ?></td>
+                    <td><?php echo htmlspecialchars($row['autor_nome'] ?? '—'); ?></td>
                     <td><?php echo htmlspecialchars($row['destinatario_nome'] ?? '—'); ?></td>
                     <td><?php echo nl2br(htmlspecialchars($row['texto'])); ?></td>
                     <td><?php
