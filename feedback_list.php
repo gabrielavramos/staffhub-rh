@@ -58,7 +58,7 @@ th{ background:#f0f0f5 }
         <p><a href="feedback.php">Enviar novo feedback</a></p>
         <table>
             <thead>
-                <tr><th>Autor</th><th>Destinatário</th><th>Mensagem</th><th>Data</th></tr>
+                <tr><th>Autor</th><th>Destinatário</th><th>Mensagem</th></tr>
             </thead>
             <tbody>
             <?php while ($row = mysqli_fetch_assoc($res)): ?>
@@ -66,19 +66,6 @@ th{ background:#f0f0f5 }
                     <td><?php echo htmlspecialchars($row['autor_nome'] ?? ($row['nome_backup'] ?? '—')); ?></td>
                     <td><?php echo htmlspecialchars($row['destinatario_nome'] ?? '—'); ?></td>
                     <td><?php echo nl2br(htmlspecialchars($row['texto'])); ?></td>
-                    <td><?php
-                        $raw = $row['data_hora'] ?? null;
-                        $display = '—';
-                        if ($raw && strpos($raw, '0000') !== 0) {
-                            $ts = strtotime($raw);
-                            if ($ts && $ts > 0) {
-                                $display = date('d/m/Y H:i', $ts);
-                            } else {
-                                $display = htmlspecialchars($raw);
-                            }
-                        }
-                        echo $display;
-                        ?></td>
                 </tr>
             <?php endwhile; ?>
             </tbody>
