@@ -1,12 +1,24 @@
 <?php
 include("conexao.php");
 
-$q = "SELECT f.id, f.texto, f.data_hora, f.autor_id, f.destinatario_id, f.nome AS nome_backup,
-    a.nome AS autor_nome, d.nome AS destinatario_nome
-    FROM feedbacks f
-    LEFT JOIN membros a ON f.autor_id = a.id
-    LEFT JOIN membros d ON f.destinatario_id = d.id
-    ORDER BY f.data_hora DESC";
+$has_nome = false;
+$colres = mysqli_query($conn, "SHOW COLUMNS FROM feedbacks LIKE 'nome'");
+if ($colres && mysqli_num_rows($colres) > 0) {
+    $has_nome = true;
+}
+
+$select_parts = [
+    'f.id',
+    'f.texto',
+    'f.data_hora',
+    'f.autor_id',
+    'f.destinatario_id'
+];
+if ($has_nome) $select_parts[] = 'f.nome AS nome_backup';
+$select_parts[] = 'a.nome AS autor_nome';
+$select_parts[] = 'd.nome AS destinatario_nome';
+
+$q = 'SELECT ' . implode(', ', $select_parts) . "\n      FROM feedbacks f\n      LEFT JOIN membros a ON f.autor_id = a.id\n      LEFT JOIN membros d ON f.destinatario_id = d.id\n      ORDER BY f.data_hora DESC";
 $res = mysqli_query($conn, $q);
 if (!$res) {
     die('Erro ao buscar feedbacks: ' . mysqli_error($conn));
