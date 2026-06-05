@@ -246,10 +246,10 @@ body{
     <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" class="logo">
 
     <div class="menu">
-        <a href="#"><i class="fa-regular fa-user"></i></a>
-        <a href="#"><i class="fa-regular fa-star"></i></a>
-        <a href="#"><i class="fa-regular fa-comments"></i></a>
-        <a href="#"><i class="fa-solid fa-sitemap"></i></a>
+        <a href="perfil.php"><i class="fa-regular fa-user"></i></a>
+        <a href="ferias.php" title="Férias"><i class="fa-regular fa-calendar-check"></i></a>
+        <a href="registro-ponto.html" title="Ponto"><i class="fa-regular fa-clock"></i></a>
+        <a href="membros.php" title="Membros"><i class="fa-solid fa-users"></i></a>
     </div>
 
     <a href="login.html" class="logout">
@@ -318,6 +318,13 @@ body{
             <i class="fa-regular fa-comments"></i>
             <span>Atestados</span>
         </div>
+
+        <a href="ferias.php" style="text-decoration:none;color:inherit">
+        <div class="card">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <span>Férias</span>
+        </div>
+        </a>
 
         <div class="card">
             <i class="fa-solid fa-sitemap"></i>
