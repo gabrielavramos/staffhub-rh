@@ -309,10 +309,12 @@ body{
 
     <div class="cards">
 
+    <a href="beneficios/beneficios.php" style="text-decoration:none;color:inherit">
         <div class="card">
             <i class="fa-regular fa-star"></i>
             <span>Benefícios</span>
         </div>
+    </a>
 
         <div class="card">
             <i class="fa-regular fa-comments"></i>
