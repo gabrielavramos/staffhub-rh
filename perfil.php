@@ -93,12 +93,11 @@ body{
 }
 
 /* BARRA PESQUISA */
-
 .search{
     width:450px;
     background:#cfd8ee;
     border-radius:30px;
-    padding:12px 25px;
+    padding:25px 25px;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -115,7 +114,6 @@ body{
 .search i{
     color:#07156e;
 }
-
 /* PERFIL */
 
 .profile-card{
@@ -309,7 +307,7 @@ body{
 
     <div class="cards">
 
-    <a href="beneficios/beneficios.php" style="text-decoration:none;color:inherit">
+    <a href="beneficios/beneficio.php" style="text-decoration:none;color:inherit">
         <div class="card">
             <i class="fa-regular fa-star"></i>
             <span>Benefícios</span>

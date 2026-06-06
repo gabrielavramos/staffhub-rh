@@ -4,7 +4,9 @@ CREATE TABLE beneficios(
 
     nome VARCHAR(100),
 
-    descricao TEXT,
+    categoria VARCHAR(255),
+
+    valor INT,
 
     logo VARCHAR(255)
 
