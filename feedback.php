@@ -1,21 +1,29 @@
 <?php
+session_start();
 include("conexao.php");
+
+// exigir login
+if (!isset($_SESSION['id_usuario'])) {
+    header('Location: login.html');
+    exit;
+}
 
 $erro = "";
 $success = false;
 
-// carregar membros para associação (autor/destinatário)
+// carregar membros para associação (destinatário)
 $membros = [];
 $rs = mysqli_query($conn, "SELECT id, nome FROM membros ORDER BY nome ASC");
 if ($rs) {
     while ($r = mysqli_fetch_assoc($rs)) $membros[] = $r;
 }
 
+// autor é o usuário logado
+$autor_id = (int)($_SESSION['id_usuario']);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mensagem = trim($_POST['mensagem'] ?? '');
     $destinatario_id = isset($_POST['destinatario_id']) ? (int)$_POST['destinatario_id'] : 0;
-    // autor_id required (must be a member)
-    $autor_id = isset($_POST['autor_id']) && $_POST['autor_id'] !== '' ? (int)$_POST['autor_id'] : 0;
 
     if ($mensagem === '') {
         $erro = "Preencha a mensagem.";
@@ -170,13 +178,7 @@ button:hover { background-color: #b0b5c0; }
                 <?php endforeach; ?>
             </select>
 
-            <label style="display:block;text-align:left;margin-top:6px">Autor (membro) - obrigatório</label>
-            <select name="autor_id" required>
-                <option value="">-- selecione --</option>
-                <?php foreach ($membros as $m): ?>
-                    <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['autor_id']) && $_POST['autor_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
-                <?php endforeach; ?>
-            </select>
+            <!-- Autor é definido pelo usuário logado (gestor) -->
 
             <button type="submit">Enviar →</button>
 
