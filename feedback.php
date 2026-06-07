@@ -57,7 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $success = true;
                     mysqli_stmt_close($stmt);
                 } else {
-                    $erro = "Erro ao enviar feedback.";
+                    $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
+                    error_log('[feedback] insert failed: ' . $erro);
                 }
             }
         } else {
@@ -70,7 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $success = true;
                     mysqli_stmt_close($stmt);
                 } else {
-                    $erro = "Erro ao enviar feedback.";
+                    $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
+                    error_log('[feedback] insert failed: ' . $erro);
                 }
             }
         }
