@@ -57,8 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $success = true;
                     mysqli_stmt_close($stmt);
                 } else {
-                    $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
-                    error_log('[feedback] insert failed: ' . $erro);
+                    $erro = "Erro ao enviar feedback.";
                 }
             }
         } else {
@@ -71,8 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $success = true;
                     mysqli_stmt_close($stmt);
                 } else {
-                    $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
-                    error_log('[feedback] insert failed: ' . $erro);
+                    $erro = "Erro ao enviar feedback.";
                 }
             }
         }
@@ -84,48 +82,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enviar Feedback - StaffHub</title>
+<title>Enviar Feedback</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
 }
 
-body{ min-height:100vh; display:flex; }
-
-.left{ width:50%; background: linear-gradient(135deg, #0d1b6b, #1f4bb8); display:flex; justify-content:center; align-items:center; }
-.left img{ width:280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
-
-.right{ width:50%; background:#f5f7fb; display:flex; justify-content:center; align-items:center; padding:20px; }
-
-.register-box{ width:420px; background:white; padding:35px; border-radius:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
-.register-box img{ width:90px; margin-bottom:15px; }
-.register-box h2{ color:#0d1b6b; margin-bottom:8px; font-size:30px; }
-.register-box p{ color:#666; margin-bottom:18px; font-size:14px; }
-
-.input-group{ margin-bottom:12px; }
-.input-group input,
-.input-group textarea,
-.input-group select{
-    width:100%; padding:12px; border:none; border-radius:10px; background:#e8edf8; outline:none; font-size:14px; transition:0.3s;
+.left {
+    width: 50%;
+    background-color: #1f2c73;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.input-group textarea{ min-height:110px; resize:vertical; }
-.input-group input:focus, .input-group textarea:focus, .input-group select:focus{ box-shadow:0 0 0 3px rgba(31,75,184,0.2); }
 
-.register-btn{ width:100%; padding:13px; border:none; border-radius:10px; background:linear-gradient(135deg, #0d1b6b, #1f4bb8); color:white; font-size:15px; font-weight:bold; cursor:pointer; margin-top:10px; transition:0.3s; }
-.register-btn:hover{ transform:translateY(-2px); box-shadow:0 5px 15px rgba(13,27,107,0.3); }
+.left img {
+    width: 220px;
+}
 
-.login-link{ margin-top:12px; font-size:13px; }
-.login-link a{ text-decoration:none; color:#0d1b6b; font-weight:500; }
+.right {
+    width: 50%;
+    background-color: #f5f6fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-@media (max-width: 768px){ body{ flex-direction:column; } .left,.right{ width:100%; } .left{ height:35vh; } .right{ min-height:65vh; } .register-box{ width:95%; max-width:420px; } }
+.form-box {
+    width: 360px;
+    text-align: center;
+}
 
-.erro { color: red; font-size: 14px; margin-bottom:10px; }
-.success { color: green; font-size: 14px; margin-bottom:10px; }
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    background-color: #e1e5ee;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #c7ccd6;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover { background-color: #b0b5c0; }
+
+.erro { color: red; font-size: 14px; }
+.success { color: green; font-size: 14px; }
 </style>
 </head>
 
@@ -136,47 +155,33 @@ body{ min-height:100vh; display:flex; }
 </div>
 
 <div class="right">
-    <div class="register-box">
+    <div class="form-box">
 
-        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
-        <h2>StaffHub</h2>
-        <p>Enviar feedback</p>
+        <h2>StaffHub - Feedback</h2>
 
         <?php if ($erro) echo '<p class="erro">' . htmlspecialchars($erro) . '</p>'; ?>
-        <?php if ($success): ?>
-            <p class="success" id="successMsg">Obrigado pelo feedback!</p>
-            <script>
-                setTimeout(function(){
-                    var e = document.getElementById('successMsg');
-                    if (e) e.style.display = 'none';
-                }, 4000);
-            </script>
-        <?php endif; ?>
+        <?php if ($success) echo '<p class="success">Obrigado pelo feedback!</p>'; ?>
 
         <form method="POST" action="">
 
-            <div class="input-group">
-                <label style="display:block;text-align:left;margin-bottom:6px;color:#444;font-size:13px">Funcionário (destinatário)</label>
-                <select name="destinatario_id" required>
-                    <option value="">-- selecione --</option>
-                    <?php foreach ($membros as $m): ?>
-                        <?php if ((int)$m['id'] === $autor_id) continue; ?>
-                        <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['destinatario_id']) && $_POST['destinatario_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
+            <label style="display:block;text-align:left;margin-top:6px">Funcionário (destinatário)</label>
+            <select name="destinatario_id" required>
+                <option value="">-- selecione --</option>
+                <?php foreach ($membros as $m): ?>
+                    <?php if ((int)$m['id'] === $autor_id) continue; ?>
+                    <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['destinatario_id']) && $_POST['destinatario_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
+                <?php endforeach; ?>
+            </select>
 
-            <div class="input-group">
-                <textarea name="mensagem" placeholder="Sua mensagem" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
-            </div>
+            <textarea name="mensagem" placeholder="Sua mensagem" rows="6" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
 
-            <button type="submit" class="register-btn">Enviar →</button>
+            <!-- Autor é o gestor logado -->
+
+            <button type="submit">Enviar →</button>
 
         </form>
 
-        <div class="login-link">
-            <a href="feedback_list.php">Ver feedbacks</a>
-        </div>
+        <p style="margin-top:12px"><a href="feedback_list.php">Ver feedbacks</a></p>
 
     </div>
 </div>
