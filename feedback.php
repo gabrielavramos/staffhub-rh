@@ -164,12 +164,6 @@ button:hover { background-color: #b0b5c0; }
 
         <form method="POST" action="">
 
-            <input type="text" name="nome" placeholder="Nome" required value="<?php echo htmlspecialchars($_POST['nome'] ?? ''); ?>">
-
-            <input type="email" name="email" placeholder="E-mail" required value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
-
-            <textarea name="mensagem" placeholder="Sua mensagem" rows="6" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
-
             <label style="display:block;text-align:left;margin-top:6px">Funcionário (destinatário)</label>
             <select name="destinatario_id" required>
                 <option value="">-- selecione --</option>
@@ -178,7 +172,9 @@ button:hover { background-color: #b0b5c0; }
                 <?php endforeach; ?>
             </select>
 
-            <!-- Autor é definido pelo usuário logado (gestor) -->
+            <textarea name="mensagem" placeholder="Sua mensagem" rows="6" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
+
+            <!-- Autor é o gestor logado -->
 
             <button type="submit">Enviar →</button>
 
