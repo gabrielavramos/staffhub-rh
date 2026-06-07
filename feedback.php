@@ -95,6 +95,36 @@ body {
 .left {
     width: 50%;
     background-color: #1f2c73;
+/* modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.modal {
+    background: #fff;
+    padding: 18px 20px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    min-width: 260px;
+    text-align: center;
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+</style>
     display: flex;
     align-items: center;
     justify-content: center;
@@ -160,7 +190,25 @@ button:hover { background-color: #b0b5c0; }
         <h2>StaffHub - Feedback</h2>
 
         <?php if ($erro) echo '<p class="erro">' . htmlspecialchars($erro) . '</p>'; ?>
-        <?php if ($success) echo '<p class="success">Obrigado pelo feedback!</p>'; ?>
+        <?php if ($success): ?>
+            <div id="successModal" class="modal-overlay">
+                <div class="modal" role="dialog" aria-modal="true">
+                    <button class="modal-close" aria-label="Fechar">×</button>
+                    <p>Obrigado pelo feedback!</p>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function(){
+                var modal = document.getElementById('successModal');
+                if (!modal) return;
+                var btn = modal.querySelector('.modal-close');
+                var fechar = function(){ modal.style.display = 'none'; };
+                btn.addEventListener('click', fechar);
+                // também fechar ao clicar fora da caixa
+                modal.addEventListener('click', function(e){ if (e.target === modal) fechar(); });
+            });
+            </script>
+        <?php endif; ?>
 
         <form method="POST" action="">
 
