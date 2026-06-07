@@ -168,6 +168,7 @@ button:hover { background-color: #b0b5c0; }
             <select name="destinatario_id" required>
                 <option value="">-- selecione --</option>
                 <?php foreach ($membros as $m): ?>
+                    <?php if ((int)$m['id'] === $autor_id) continue; ?>
                     <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['destinatario_id']) && $_POST['destinatario_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
                 <?php endforeach; ?>
             </select>
