@@ -31,19 +31,19 @@ if (!$res) {
 <title>Lista de Feedbacks</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    display: flex;
-    height: 100vh;
-}
-.left { width: 50%; background-color: #1f2c73; display:flex; align-items:center; justify-content:center }
-.left img{ width:220px }
-.right { width:50%; background-color:#f5f6fa; display:flex; align-items:center; justify-content:center }
-.form-box { width:820px; max-width:95%; background:#fff; padding:20px; border-radius:6px }
-table{ width:100%; border-collapse:collapse }
-th, td{ padding:10px; border-bottom:1px solid #eee; text-align:left }
-th{ background:#f0f0f5 }
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body{ min-height:100vh; display:flex; }
+.left{ width:50%; background: linear-gradient(135deg, #0d1b6b, #1f4bb8); display:flex; justify-content:center; align-items:center; }
+.left img{ width:280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+.right{ width:50%; background:#f5f7fb; display:flex; justify-content:center; align-items:flex-start; padding:30px; }
+.register-box{ width:820px; max-width:95%; background:#fff; padding:24px 28px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+h2{ color:#0d1b6b; margin-bottom:8px; }
+a{ color:#6b2ea8; }
+table{ width:100%; border-collapse:collapse; margin-top:12px; }
+th, td{ padding:12px 10px; border-bottom:1px solid #f0f0f3; text-align:left; vertical-align:middle; }
+th{ background:#fafbfd; color:#333; font-weight:700; }
+tbody tr:hover{ background:#fbfcfe; }
+@media (max-width:768px){ body{ flex-direction:column; } .left,.right{ width:100%; } .left{ height:30vh; } .right{ min-height:70vh; } .register-box{ width:95%; } }
 </style>
 </head>
 <body>

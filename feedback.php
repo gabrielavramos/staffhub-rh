@@ -141,7 +141,7 @@ body{ min-height:100vh; display:flex; }
         <p>Enviar feedback</p>
 
         <?php if ($erro) echo '<p class="erro">' . htmlspecialchars($erro) . '</p>'; ?>
-        <?php if ($success) echo '<p class="success">Obrigado pelo feedback!</p>'; ?>
+        <?php if ($success) echo '<p class="success" id="successMsg">Obrigado pelo feedback!</p><script>setTimeout(function(){var e=document.getElementById("successMsg"); if(e) e.style.display='none';},4000);</script>'; ?>
 
         <form method="POST" action="">
 
