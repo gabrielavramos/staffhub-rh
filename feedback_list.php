@@ -28,49 +28,51 @@ if (!$res) {
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista de Feedbacks</title>
-
 <style>
 *{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-body{ min-height:100vh; display:flex; }
-.left{ width:50%; background: linear-gradient(135deg, #0d1b6b, #1f4bb8); display:flex; justify-content:center; align-items:center; }
-.left img{ width:280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
-.right{ width:50%; background:#f5f7fb; display:flex; justify-content:center; align-items:flex-start; padding:30px; }
-.register-box{ width:820px; max-width:95%; background:#fff; padding:24px 28px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.06); }
-h2{ color:#0d1b6b; margin-bottom:8px; }
-a{ color:#6b2ea8; }
-table{ width:100%; border-collapse:collapse; margin-top:12px; }
-th, td{ padding:12px 10px; border-bottom:1px solid #f0f0f3; text-align:left; vertical-align:middle; }
-th{ background:#fafbfd; color:#333; font-weight:700; }
-tbody tr:hover{ background:#fbfcfe; }
-@media (max-width:768px){ body{ flex-direction:column; } .left,.right{ width:100%; } .left{ height:30vh; } .right{ min-height:70vh; } .register-box{ width:95%; } }
+body{ min-height:100vh; display:flex; justify-content:center; align-items:flex-start; background:#f2f5fb; padding:40px 20px; }
+.register-box{ width:920px; max-width:98%; background:#fff; padding:0; border-radius:12px; box-shadow:0 12px 40px rgba(13,27,107,0.06); position:relative; overflow:hidden; }
+.card-header{ background:#1f2c73; color:#fff; padding:18px 24px; font-size:22px; font-weight:700; }
+.card-sub{ padding:12px 24px; }
+.card-sub a{ color:#1f4bb8; text-decoration:underline; }
+table{ width:100%; border-collapse:collapse; margin-top:8px; }
+th, td{ padding:16px 18px; border-bottom:1px solid #eef4ff; text-align:left; vertical-align:middle; }
+.th{ background:#f7fbff; color:#0d1b6b; font-weight:700; }
+tbody tr:hover{ background:#fbfcff; }
+.back-btn{ position:relative; display:inline-block; margin-right:12px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.12); padding:6px 10px; border-radius:6px; cursor:pointer; }
+@media (max-width:768px){ body{ padding:20px; } .register-box{ width:95%; } table th, table td{ padding:12px; } }
 </style>
 </head>
 <body>
 
-<div class="left">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="logo">
-</div>
-
-<div class="right">
-    <div class="form-box">
-        <h2>Feedbacks Recebidos</h2>
-        <p><a href="feedback.php">Enviar novo feedback</a></p>
-        <table>
-            <thead>
-                <tr><th>Autor</th><th>Destinatário</th><th>Mensagem</th></tr>
-            </thead>
-            <tbody>
-            <?php while ($row = mysqli_fetch_assoc($res)): ?>
-                <tr>
-                    <td><?php echo htmlspecialchars($row['autor_nome'] ?? ($row['nome_backup'] ?? '—')); ?></td>
-                    <td><?php echo htmlspecialchars($row['destinatario_nome'] ?? '—'); ?></td>
-                    <td><?php echo nl2br(htmlspecialchars($row['texto'])); ?></td>
-                </tr>
-            <?php endwhile; ?>
-            </tbody>
-        </table>
-    </div>
+<div class="register-box">
+    <div class="card-header">Feedbacks Recebidos</div>
+    <div class="card-sub"><a href="perfil.php" class="back-btn">← Voltar</a> <a href="feedback.php">Enviar novo feedback</a></div>
+    <table>
+        <thead>
+            <tr><th>Autor</th><th>Destinatário</th><th>Data</th><th>Mensagem</th></tr>
+        </thead>
+        <tbody>
+        <?php while ($row = mysqli_fetch_assoc($res)): ?>
+            <tr>
+                <td><?php echo htmlspecialchars($row['autor_nome'] ?? ($row['nome_backup'] ?? '—')); ?></td>
+                <td><?php echo htmlspecialchars($row['destinatario_nome'] ?? '—'); ?></td>
+                <td><?php
+                    $dt = $row['data_hora'] ?? null;
+                    if ($dt && $dt !== '0000-00-00 00:00:00') {
+                        $ts = strtotime($dt);
+                        echo ($ts !== false && $ts > 0) ? date('d/m/Y H:i', $ts) : '—';
+                    } else {
+                        echo '—';
+                    }
+                ?></td>
+                <td><?php echo nl2br(htmlspecialchars($row['texto'])); ?></td>
+            </tr>
+        <?php endwhile; ?>
+        </tbody>
+    </table>
 </div>
 
 </body>

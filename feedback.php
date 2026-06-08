@@ -48,29 +48,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($has_nome) {
-            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id, nome) VALUES (?, ?, ?, ?)");
+            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id, nome, data_hora) VALUES (?, ?, ?, ?, NOW())");
             if (!$stmt) {
                 $erro = "Erro no banco: " . mysqli_error($conn);
             } else {
                 mysqli_stmt_bind_param($stmt, "siis", $mensagem, $autor_id, $destinatario_id, $autor_nome);
                 if (mysqli_stmt_execute($stmt)) {
-                    $success = true;
                     mysqli_stmt_close($stmt);
+                    header('Location: feedback_list.php');
+                    exit;
                 } else {
-                    $erro = "Erro ao enviar feedback.";
+                    $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
                 }
             }
         } else {
-            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id) VALUES (?, ?, ?)");
+            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id, data_hora) VALUES (?, ?, ?, NOW())");
             if (!$stmt) {
                 $erro = "Erro no banco: " . mysqli_error($conn);
             } else {
                 mysqli_stmt_bind_param($stmt, "sii", $mensagem, $autor_id, $destinatario_id);
                 if (mysqli_stmt_execute($stmt)) {
-                    $success = true;
                     mysqli_stmt_close($stmt);
+                    header('Location: feedback_list.php');
+                    exit;
                 } else {
-                    $erro = "Erro ao enviar feedback.";
+                    $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
                 }
             }
         }
