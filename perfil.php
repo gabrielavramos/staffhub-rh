@@ -314,10 +314,12 @@ body{
         </div>
     </a>
 
+        <a href="atestados.php" style="text-decoration:none;color:inherit">
         <div class="card">
             <i class="fa-regular fa-comments"></i>
             <span>Atestados</span>
         </div>
+        </a>
 
         <a href="ferias.php" style="text-decoration:none;color:inherit">
         <div class="card">
