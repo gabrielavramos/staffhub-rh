@@ -14,65 +14,52 @@ $success = false;
 // carregar membros para associação (destinatário)
 $membros = [];
 $rs = mysqli_query($conn, "SELECT id, nome FROM membros ORDER BY nome ASC");
+
 if ($rs) {
-    while ($r = mysqli_fetch_assoc($rs)) $membros[] = $r;
+    while ($r = mysqli_fetch_assoc($rs)) {
+        $membros[] = $r;
+    }
 }
 
-// autor é o usuário logado
 $autor_id = (int)($_SESSION['id_usuario']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $mensagem = trim($_POST['mensagem'] ?? '');
-    $destinatario_id = isset($_POST['destinatario_id']) ? (int)$_POST['destinatario_id'] : 0;
+    $destinatario_id = (int)($_POST['destinatario_id'] ?? 0);
 
     if ($mensagem === '') {
         $erro = "Preencha a mensagem.";
     } elseif ($destinatario_id <= 0) {
-        $erro = "Selecione o funcionário associado ao feedback.";
-    } elseif ($autor_id <= 0) {
-        $erro = "Selecione o autor (apenas membros podem enviar feedback).";
+        $erro = "Selecione um funcionário.";
     } else {
-        // insert with autor_id required
-        // fetch autor name to store as historical backup (if column exists)
-        $autor_nome = null;
-        $rres = mysqli_query($conn, "SELECT nome FROM membros WHERE id = " . intval($autor_id) . " LIMIT 1");
-        if ($rres && $ar = mysqli_fetch_assoc($rres)) {
-            $autor_nome = $ar['nome'];
-        }
 
-        // check if 'nome' column exists in feedbacks
-        $has_nome = false;
-        $colres = mysqli_query($conn, "SHOW COLUMNS FROM feedbacks LIKE 'nome'");
-        if ($colres && mysqli_num_rows($colres) > 0) {
-            $has_nome = true;
-        }
+        $stmt = mysqli_prepare(
+            $conn,
+            "INSERT INTO feedbacks (texto, autor_id, destinatario_id, data_hora)
+             VALUES (?, ?, ?, NOW())"
+        );
 
-        if ($has_nome) {
-            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id, nome) VALUES (?, ?, ?, ?)");
-            if (!$stmt) {
-                $erro = "Erro no banco: " . mysqli_error($conn);
+        if ($stmt) {
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "sii",
+                $mensagem,
+                $autor_id,
+                $destinatario_id
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+                $success = true;
             } else {
-                mysqli_stmt_bind_param($stmt, "siis", $mensagem, $autor_id, $destinatario_id, $autor_nome);
-                if (mysqli_stmt_execute($stmt)) {
-                    $success = true;
-                    mysqli_stmt_close($stmt);
-                } else {
-                    $erro = "Erro ao enviar feedback.";
-                }
+                 $erro = "Erro ao enviar feedback: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn);
+                 error_log("feedback insert error: " . mysqli_stmt_error($stmt) . " " . mysqli_error($conn));
             }
+
+            mysqli_stmt_close($stmt);
         } else {
-            $stmt = mysqli_prepare($conn, "INSERT INTO feedbacks (texto, autor_id, destinatario_id) VALUES (?, ?, ?)");
-            if (!$stmt) {
-                $erro = "Erro no banco: " . mysqli_error($conn);
-            } else {
-                mysqli_stmt_bind_param($stmt, "sii", $mensagem, $autor_id, $destinatario_id);
-                if (mysqli_stmt_execute($stmt)) {
-                    $success = true;
-                    mysqli_stmt_close($stmt);
-                } else {
-                    $erro = "Erro ao enviar feedback.";
-                }
-            }
+            $erro = mysqli_error($conn);
         }
     }
 }
@@ -83,58 +70,194 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Enviar Feedback</title>
+
 <style>
-*{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-.body-single{ min-height:100vh; display:flex; justify-content:center; align-items:center; background:#f5f7fb; }
-.right{ width:100%; display:flex; justify-content:center; align-items:center; padding:40px 20px; }
-.register-box{ width:480px; max-width:95%; background:white; padding:35px; border-radius:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.1); position:relative; }
-.register-box img{ width:90px; margin-bottom:15px; }
-.register-box .logo{ width:110px; display:block; margin:-55px auto 12px; }
-.register-box h2{ color:#0d1b6b; margin-bottom:8px; font-size:30px; }
-.register-box p{ color:#666; margin-bottom:18px; font-size:14px; }
-.input-group{ margin-bottom:12px; }
-.input-group input, .input-group textarea, .input-group select{ width:100%; padding:12px; border:none; border-radius:10px; background:#e8edf8; outline:none; font-size:14px; transition:0.3s; }
-.input-group textarea{ min-height:110px; resize:vertical; }
-.input-group input:focus, .input-group textarea:focus, .input-group select:focus{ box-shadow:0 0 0 3px rgba(31,75,184,0.2); }
-.register-btn{ width:100%; padding:13px; border:none; border-radius:10px; background:linear-gradient(135deg, #0d1b6b, #1f4bb8); color:white; font-size:15px; font-weight:bold; cursor:pointer; margin-top:10px; transition:0.3s; }
-.register-btn:hover{ transform:translateY(-2px); box-shadow:0 5px 15px rgba(13,27,107,0.3); }
-.login-link{ margin-top:12px; font-size:13px; }
-.login-link a{ text-decoration:none; color:#0d1b6b; font-weight:500; }
-.back-btn{ position:absolute; top:14px; left:14px; display:inline-block; background:transparent; color:#0d1b6b; border:1px solid #d0d7ee; padding:8px 12px; border-radius:8px; cursor:pointer; }
-.erro { color: red; font-size: 14px; margin-bottom:10px; }
-.success { color: green; font-size: 14px; margin-bottom:10px; }
-@media (max-width: 768px){ .register-box{ width:95%; } }
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f3f5f9;
+    padding:20px;
+}
+
+.card{
+    width:500px;
+    max-width:100%;
+    background:#fff;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    text-align:center;
+    position:relative;
+}
+
+.logo{
+    width:110px;
+    margin-bottom:10px;
+}
+
+h1{
+    color:#0d1b6b;
+    font-size:48px;
+    margin-bottom:5px;
+}
+
+.subtitulo{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.voltar{
+    position:absolute;
+    top:15px;
+    left:15px;
+    text-decoration:none;
+    color:#0d1b6b;
+    font-weight:600;
+}
+
+.grupo{
+    margin-bottom:18px;
+    text-align:left;
+}
+
+.grupo label{
+    display:block;
+    margin-bottom:8px;
+    color:#666;
+}
+
+select,
+textarea{
+    width:100%;
+    border:none;
+    background:#eef2fb;
+    border-radius:12px;
+    padding:15px;
+    font-size:15px;
+}
+
+textarea{
+    min-height:140px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    border:none;
+    border-radius:12px;
+    padding:16px;
+    background:linear-gradient(135deg,#0d1b6b,#2140b6);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    opacity:.95;
+}
+
+.erro{
+    color:red;
+    margin-bottom:15px;
+}
+
+.sucesso{
+    color:green;
+    margin-bottom:15px;
+}
+
+.link-feedback{
+    margin-top:20px;
+}
+
+.link-feedback a{
+    text-decoration:none;
+    color:#0d1b6b;
+    font-weight:600;
+}
+
 </style>
 </head>
-<body class="body-single">
-<div class="right">
-    <div class="register-box">
-        <a href="perfil.php" class="back-btn">← Voltar</a>
-        <h2>StaffHub</h2>
-        <p>Enviar feedback</p>
-        <?php if ($erro) echo '<p class="erro">' . htmlspecialchars($erro) . '</p>'; ?>
-        <?php if ($success) echo '<p class="success">Obrigado pelo feedback!</p>'; ?>
-        <form method="POST" action="">
-            <div class="input-group">
-                <label style="display:block;text-align:left;margin-bottom:6px;color:#444;font-size:13px">Funcionário (destinatário)</label>
-                <select name="destinatario_id" required>
-                    <option value="">-- selecione --</option>
-                    <?php foreach ($membros as $m): ?>
-                        <?php if ((int)$m['id'] === $autor_id) continue; ?>
-                        <option value="<?php echo $m['id']; ?>" <?php if (isset($_POST['destinatario_id']) && $_POST['destinatario_id'] == $m['id']) echo 'selected'; ?>><?php echo htmlspecialchars($m['nome']); ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="input-group">
-                <textarea name="mensagem" placeholder="Sua mensagem" required><?php echo htmlspecialchars($_POST['mensagem'] ?? ''); ?></textarea>
-            </div>
-            <button type="submit" class="register-btn">Enviar →</button>
-        </form>
-        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
-            <div class="login-link"><a href="feedback_list.php">Ver feedbacks</a></div>
+
+<body>
+
+<div class="card">
+
+    <a href="perfil.php" class="voltar">← Voltar</a>
+
+    <img
+        src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png"
+        alt="Logo"
+        class="logo"
+    >
+
+    <h1>StaffHub</h1>
+
+    <p class="subtitulo">Enviar feedback</p>
+
+    <?php if($erro): ?>
+        <p class="erro"><?php echo $erro; ?></p>
+    <?php endif; ?>
+
+    <?php if($success): ?>
+        <p class="sucesso">Feedback enviado com sucesso!</p>
+    <?php endif; ?>
+
+    <form method="POST">
+
+        <div class="grupo">
+            <label>Funcionário (destinatário)</label>
+
+            <select name="destinatario_id" required>
+
+                <option value="">-- selecione --</option>
+
+                <?php foreach($membros as $m): ?>
+
+                    <?php if($m['id'] == $autor_id) continue; ?>
+
+                    <option value="<?php echo $m['id']; ?>">
+                        <?php echo htmlspecialchars($m['nome']); ?>
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
         </div>
+
+        <div class="grupo">
+            <textarea
+                name="mensagem"
+                placeholder="Sua mensagem"
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit">
+            Enviar →
+        </button>
+
+    </form>
+
+    <div class="link-feedback">
+        <a href="feedback_list.php">Ver feedbacks</a>
     </div>
+
 </div>
+
 </body>
 </html>
