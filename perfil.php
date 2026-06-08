@@ -333,6 +333,14 @@ body{
             <span>Gerenciar</span>
         </div>
 
+
+        <a href="feedback.php" style="text-decoration:none;color:inherit">
+    <div class="card">
+        <i class="fa-solid fa-sitemap"></i>
+        <span>Feedback</span>
+    </div>
+</a>
+
     </div>
 
 </div>
