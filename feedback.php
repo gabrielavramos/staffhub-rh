@@ -93,11 +93,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.body-single{ min-height:100vh; display:flex; justify-content:center; align-items:center; background:#f5f7fb; }
+body{ min-height:100vh; display:flex; }
 
-.right{ width:100%; display:flex; justify-content:center; align-items:center; padding:40px 20px; }
+.left{ width:50%; background: linear-gradient(135deg, #0d1b6b, #1f4bb8); display:flex; justify-content:center; align-items:center; }
+.left img{ width:280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
 
-.register-box{ width:480px; max-width:95%; background:white; padding:35px; border-radius:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.1); position:relative; }
+.right{ width:50%; background:#f5f7fb; display:flex; justify-content:center; align-items:center; padding:20px; }
+
+.register-box{ width:420px; background:white; padding:35px; border-radius:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
 .register-box img{ width:90px; margin-bottom:15px; }
 .register-box h2{ color:#0d1b6b; margin-bottom:8px; font-size:30px; }
 .register-box p{ color:#666; margin-bottom:18px; font-size:14px; }
@@ -116,7 +119,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 .login-link{ margin-top:12px; font-size:13px; }
 .login-link a{ text-decoration:none; color:#0d1b6b; font-weight:500; }
-.back-btn{ position:absolute; top:14px; left:14px; display:inline-block; background:transparent; color:#0d1b6b; border:1px solid #d0d7ee; padding:8px 12px; border-radius:8px; cursor:pointer; }
 
 @media (max-width: 768px){ body{ flex-direction:column; } .left,.right{ width:100%; } .left{ height:35vh; } .right{ min-height:65vh; } .register-box{ width:95%; max-width:420px; } }
 
@@ -125,11 +127,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </style>
 </head>
 
-<body class="body-single">
+<body>
+
+<div class="left">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="logo">
+</div>
 
 <div class="right">
     <div class="register-box">
-        <button type="button" class="back-btn" onclick="history.back()">← Voltar</button>
 
         <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Logo">
         <h2>StaffHub</h2>
@@ -159,8 +164,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         </form>
 
-        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
-            <div class="login-link"><a href="feedback_list.php">Ver feedbacks</a></div>
+        <div class="login-link">
+            <a href="feedback_list.php">Ver feedbacks</a>
         </div>
 
     </div>
