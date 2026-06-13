@@ -66,3 +66,35 @@ steps:
   - script: |
       docker push $(DOCKER_USERNAME)/meu-projeto:latest
     displayName: 'Publicar imagem no Docker Hub'
+
+  # ENTREGA CONTÍNUA: BLUE-GREEN DEPLOYMENT
+
+  # 1. Fazer deploy da versão GREEN (nova versão)
+  - script: |
+      kubectl apply -f deployment-green.yaml
+    displayName: 'Blue-Green: Deploy versão GREEN'
+
+  # 2. Aguardar Green ficar pronto
+  - script: |
+      kubectl rollout status deployment/meu-projeto-green --timeout=120s
+    displayName: 'Blue-Green: Aguardar Green'
+
+  # 3. Verificar se Green está saudável e 4. Trocar o tráfego
+  - script: |
+      READY=$(kubectl get deployment meu-projeto-green -o jsonpath='{.status.readyReplicas}')
+      
+      if [ "$READY" -gt "0" ]; then
+        echo "Green está saudável! Redirecionando tráfego..."
+        kubectl patch service meu-projeto-service -p '{"spec": {"selector":{"version":"green"}}}'
+        echo "Tráfego redirecionado para GREEN (v2.0)"
+      else
+        echo "Green com problemas! Mantendo Blue em produção."
+        exit 1
+      fi
+    displayName: 'Blue-Green: Switch de Tráfego'
+
+  # 5. Após validação, remover Blue para liberar recursos do cluster
+  - script: |
+      kubectl delete deployment meu-projeto-blue
+      echo "Blue removido após validação bem-sucedida"
+    displayName: 'Blue-Green: Remover versão antiga (Blue)'
