@@ -67,11 +67,27 @@ steps:
       docker push $(DOCKER_USERNAME)/meu-projeto:latest
     displayName: 'Publicar imagem no Docker Hub'
 
+  # CONFIGURAÇÃO DO KUBERNETES (USANDO VARIÁVEL SECRETA)
+
+  # Instalar o kubectl no agente
+  - task: KubectlInstaller@0
+    inputs:
+      kubectlVersion: 'latest'
+    displayName: 'Instalar kubectl'
+
+  # Autenticar no cluster usando a variável secreta KUBE_CONFIG
+  - script: |
+      mkdir -p $(HOME)/.kube
+      echo "$KUBE_CONFIG_ENV" > $(HOME)/.kube/config
+    env:
+      KUBE_CONFIG_ENV: $(KUBE_CONFIG)
+    displayName: 'Conectar ao cluster AKS (Via Variável)'
+
   # ENTREGA CONTÍNUA: BLUE-GREEN DEPLOYMENT
 
   # 1. Fazer deploy da versão GREEN (nova versão)
   - script: |
-      kubectl apply -f deployment.yaml
+      kubectl apply -f deployment-green.yaml
     displayName: 'Blue-Green: Deploy versão GREEN'
 
   # 2. Aguardar Green ficar pronto
