@@ -1,12 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-name: meu-projeto-service
+  name: meu-projeto-service
 spec:
-type: LoadBalancer
-selector:
-app: meu-projeto
-ports:
-- protocol: TCP
-port: 80
-targetPort: 3000
+  type: LoadBalancer
+  selector:
+    app: meu-projeto
+    version: blue # versão atual em produção é a Blue
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000

@@ -1,21 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: meu-projeto-deployment
+  name: meu-projeto-green
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: meu-projeto
+      # Label que diferencia Blue do Green
+      version: green
   template:
     metadata:
       labels:
         app: meu-projeto
+        version: green
     spec:
       containers:
-        - name: meu-projeto
-          image: usuario/meu-projeto:latest
-          ports:
-            - containerPort: 3000
-
-# Observação: explicações removidas — manter este arquivo apenas com YAML válido.
+      - name: meu-projeto
+        image: $(DOCKER_USERNAME)/meu-projeto:latest
+        ports:
+        - containerPort: 3000
