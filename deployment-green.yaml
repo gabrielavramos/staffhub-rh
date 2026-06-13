@@ -17,6 +17,6 @@ spec:
     spec:
       containers:
       - name: meu-projeto
-        image: $(DOCKER_USERNAME)/meu-projeto:latest
+        image: palitosalion/meu-projeto:latest
         ports:
         - containerPort: 3000
