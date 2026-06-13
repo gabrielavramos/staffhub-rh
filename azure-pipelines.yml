@@ -71,7 +71,7 @@ steps:
 
   # 1. Fazer deploy da versão GREEN (nova versão)
   - script: |
-      kubectl apply -f deployment-green.yaml
+      kubectl apply -f deployment.yaml
     displayName: 'Blue-Green: Deploy versão GREEN'
 
   # 2. Aguardar Green ficar pronto
